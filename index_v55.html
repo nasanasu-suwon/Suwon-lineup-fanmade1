@@ -1,0 +1,1752 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>수원삼성 이적시장 노트</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  color-scheme:light;
+  --blue:#0a3d91; --blue2:#1553b8; --red:#d3202f; --bg:#f2f5fb; --card:#fff;
+  --line:#dde3ef; --text:#16213a; --muted:#6b7694; --forg:#d3202f;
+  --accent:#0a3d91; --ghost:#e9eefb; --curbg:#eef3ff; --relbg:#fff3f4;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0f1524; --card:#182036; --line:#2b3552; --text:#e6ebf7; --muted:#9aa5c4;
+  --accent:#8db4ff; --ghost:#22304f; --curbg:#1f2d4d; --relbg:#3a1d26;
+}}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1524; --card:#182036; --line:#2b3552; --text:#e6ebf7; --muted:#9aa5c4;
+  --accent:#8db4ff; --ghost:#22304f; --curbg:#1f2d4d; --relbg:#3a1d26;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;padding:14px max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--blue)}
+header h1{margin:0;font-size:17px;letter-spacing:-.2px}
+.hrow{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.themebtn{margin-right:10px;border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.tabs{display:flex;gap:4px}
+.tab{flex:1;max-width:220px;border:0;background:rgba(255,255,255,.14);color:#dbe6ff;padding:10px 4px;font-size:13px;font-weight:600;border-radius:10px 10px 0 0}
+.tab.on{background:var(--bg);color:var(--accent)}
+main{max-width:640px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px))}
+.panel{display:none}.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 10px;font-size:14px;color:var(--muted);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+select,input[type=text],input[type=number]{font-family:inherit;font-size:15px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text);min-width:0}
+input[type=text]{flex:1;min-width:120px}
+label.chk{display:flex;align-items:center;gap:6px;font-size:14px;padding:6px 4px}
+label.chk input{width:18px;height:18px}
+.btn{border:0;background:var(--blue);color:#fff;font-size:14px;font-weight:700;padding:10px 16px;border-radius:10px}
+.btn.ghost{background:var(--ghost);color:var(--accent)}
+.btn.warn{background:var(--red)}
+.btn.sm{padding:6px 10px;font-size:12px;border-radius:8px}
+.mk-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 2px 8px}
+.mk-t{margin:0;font-size:20px;font-weight:800;color:var(--text)}
+.mk-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.mk-arrows{display:flex;gap:6px;flex:0 0 auto}
+.mk-arrows button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:24px;line-height:1;font-weight:700;padding:0 0 3px}
+.mk-arrows button:disabled{opacity:.3;cursor:not-allowed}
+.mk-tag,.phtag{display:inline-block;font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--ghost);color:var(--accent)}
+.mk-tag{margin:0 2px 12px}
+.mk-tag.warn,.phtag.warn{background:var(--relbg);color:var(--red)}
+.ph-row{display:flex;align-items:center;gap:8px}
+.ph-row b{font-size:17px}
+.data-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.data-h h2{margin:0}
+#dataMsg{font-size:13px;color:var(--accent);margin-top:8px}
+#dataMsg.err{color:var(--red)}
+#dataMsg:empty{display:none}
+.u22t{margin-left:6px;font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap}
+#pkMsg:empty,#luMsg:empty{display:none}
+.fullbtn{width:100%;padding:13px;margin-top:8px}
+#rvMsg{font-size:13px;color:var(--red);margin-top:8px}
+#rvMsg:empty{display:none}
+.io-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px}
+.io-h h2{margin:0}
+.io-badge{font-size:11px;font-weight:800;color:#fff;border-radius:999px;padding:3px 10px}
+.io-badge.in{background:#2b8a4b}.io-badge.out{background:var(--red)}
+#msg{font-size:13px;color:var(--accent)}
+#msg:not(:empty){margin-top:8px}
+#msg.err{color:var(--red)}
+.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.pf button{border:1px solid var(--line);background:var(--card);padding:10px 4px;border-radius:10px;font-size:14px;font-weight:700;color:var(--text)}
+.pf button small{display:block;font-weight:500;color:var(--muted);font-size:11px;margin-top:2px}
+.pf button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pf button.on small{color:#cfe0ff}
+.pf.dim button{opacity:.45}
+.sumline{font-size:13px;color:var(--muted);margin:10px 2px 6px}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.plist li:last-child{border-bottom:0}
+.pos{display:inline-block;min-width:34px;text-align:center;font-size:11px;font-weight:800;padding:3px 0;border-radius:6px;color:#fff}
+.pos.GK{background:#e0a100}.pos.DF{background:#2b8a4b}.pos.MF{background:#2f6fd0}.pos.FW{background:#d3202f}
+.nm{font-size:15px;font-weight:600;flex:1;word-break:keep-all}
+.forg{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;color:#fff;background:var(--forg);padding:2px 6px;border-radius:999px;vertical-align:middle;letter-spacing:.2px}
+.loan{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;color:#fff;background:#7a4bc2;padding:2px 6px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.permt{display:inline-block;margin-left:6px;font-size:10px;font-weight:800;color:#fff;background:#2b8a4b;padding:2px 6px;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.plist .btn{white-space:nowrap}
+.empty{padding:22px 0;text-align:center;color:var(--muted);font-size:14px}
+
+/* lineup */
+.stats{display:flex;gap:6px;margin-bottom:8px}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 6px;text-align:center;font-size:11px;line-height:1.25;color:var(--muted)}
+.stat b{display:block;font-size:15px;color:var(--text);margin-top:0}
+.stat.full b{color:var(--red)}
+.stat.ok b{color:#2b8a4b}
+.fm{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.fm .btn{flex:0 0 auto}
+.fm .sp{display:none}
+.fmb{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin-left:auto}
+.fmb .btn{width:auto;white-space:nowrap;text-align:center;padding:7px 10px;font-size:13px}
+.clrow{display:flex;gap:6px}
+.fmb #clearCancel{padding:7px 8px}
+.modes{display:flex;gap:6px;margin-bottom:10px}
+.modes button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 4px;border-radius:10px;font-weight:800;font-size:14px;white-space:nowrap}
+.modes button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.slot.dbl{aspect-ratio:auto;height:auto;min-height:44px;width:min(70px,20%);padding:3px 2px;gap:1px}
+.slot.dbl .n{font-size:11px;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.slot.dbl .n2{font-size:9px;font-weight:600;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.slot.dbl .fd.u{background:#ffd54a}
+.lgd .fd{display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff5a64;margin-right:4px;vertical-align:middle}
+.lgd .fd.u{background:#ffd54a}
+.lgd{margin-right:8px;font-weight:700}
+.slot.dbl .fd{display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff5a64;margin-left:3px;vertical-align:middle}
+.dcur{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line);background:var(--curbg);font-size:15px}
+.dcur .btn{padding:5px 8px;font-size:12px;white-space:nowrap}
+.dcur .stb{font-size:10px;font-weight:800;color:#fff;background:#0a3d91;border-radius:999px;padding:1px 6px;margin-left:4px}
+.dhd{font-size:12px;font-weight:700;color:var(--muted);padding:8px 4px 2px}
+.fm .seg{border:1px solid var(--line);background:var(--card);color:var(--text);padding:9px 14px;border-radius:10px;font-weight:800;font-size:15px}
+.fm .seg.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.fl{display:flex;flex-wrap:nowrap;gap:5px;margin-bottom:6px}
+.fl .fb{flex:1 1 0;min-width:0;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--text);padding:7px 0;border-radius:9px;font-weight:700;font-size:12px;letter-spacing:-.3px}
+.fl .fb.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.pitch{position:relative;width:100%;aspect-ratio:5/6;border-radius:14px;overflow:hidden;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);
+  background:repeating-linear-gradient(180deg,#2f8f4e 0,#2f8f4e 8.33%,#2a8447 8.33%,#2a8447 16.66%)}
+.pitch .ln{position:absolute;border:2px solid rgba(255,255,255,.7);pointer-events:none}
+.pitch .mid{left:0;right:0;top:50%;border-width:2px 0 0}
+.pitch .cc{width:22%;aspect-ratio:1;border-radius:50%;left:39%;top:calc(50% - 11% * 5 / 6)}
+.pitch .bt{left:25%;right:25%;top:0;height:14%;border-top:0}
+.pitch .bb{left:25%;right:25%;bottom:0;height:14%;border-bottom:0}
+.slot{position:absolute;transform:translate(-50%,-50%);width:min(60px,18.5%);aspect-ratio:1/1;height:auto;border-radius:10px;border:2px dashed rgba(255,255,255,.75);background:rgba(0,0,0,.18);color:#fff;font-size:12px;padding:3px 1px;text-align:center;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.slot .lb{font-size:9px;opacity:.85;font-weight:700}
+.slot.filled{background:#0a3d91;color:#fff;border:2px solid #fff}
+.slot .fg.kr,.bslot .fg.kr{background:#fff;color:#0a3d91}
+.slot .fg{font-size:8px;font-weight:800;color:#fff;background:var(--forg);border-radius:999px;padding:1px 5px}
+.slot .n{font-weight:800;white-space:nowrap}
+.slot .n.sm{font-size:9px}
+.benchbar{display:flex;align-items:center;justify-content:space-between;padding:5px 10px}
+.benchbar .bb-t{font-size:13px;font-weight:700;color:var(--muted)}
+.benchbar .bb-t b{color:var(--text);margin-left:4px}
+.bench{display:flex;flex-direction:column;gap:6px}
+.brow{display:flex;justify-content:center;gap:6px}
+.bslot{flex:0 0 calc((100% - 24px)/5);min-width:0;overflow:hidden;white-space:nowrap;border:2px dashed var(--line);background:var(--card);border-radius:12px;padding:6px 1px;height:82px;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);text-align:center}
+.bslot.filled{background:#0a3d91;border:2px solid #0a3d91;color:#fff;font-weight:700}
+.bslot.filled .lb{color:#cfe0ff}
+.bslot .p{font-size:10px;font-weight:800;color:#fff;border-radius:4px;padding:0 5px;box-shadow:0 0 0 1px rgba(255,255,255,.6)}
+.bslot .fg{font-size:8px;font-weight:800;color:#fff;background:var(--forg);border-radius:999px;padding:1px 5px}
+.bslot .lb{font-size:9px;color:var(--muted);font-weight:600}
+.note{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.slot.sel,.bslot.sel{outline:3px solid #ffd54a;outline-offset:2px;z-index:2}
+
+/* picker */
+#ov,#imgov{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}
+#ov.on,#imgov.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:640px;max-height:82vh;border-radius:18px 18px 0 0;display:flex;flex-direction:column;overflow:hidden}
+.sheet .hd{padding:14px 14px 8px;display:flex;align-items:center;gap:8px}
+.sheet .hd h3{margin:0;font-size:16px;flex:1}
+.sheet .bd{padding:0 14px 10px}
+.sheet .ls{overflow:auto;padding:0 14px 16px;flex:1}
+.pk{width:100%;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:11px 4px;border-bottom:1px solid var(--line);text-align:left;font-size:15px;color:var(--text)}
+.pk:disabled{opacity:.4;cursor:not-allowed}
+.pk .why{margin-left:auto;font-size:11px;color:var(--muted)}
+.pk.cur{background:var(--curbg)}
+.pk.rel{color:#d3202f;font-weight:700;background:var(--relbg)}
+.chips{display:flex;gap:6px;margin:8px 0}
+.chips button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 2px;border-radius:9px;font-size:13px;font-weight:700}
+.chips button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+footer.fan{border-top:1px solid var(--line);background:var(--card);padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+.fan-in{max-width:640px;margin:0 auto;font-size:13px;line-height:1.65;color:var(--muted)}
+.fan-in p{margin:0}
+.fan-in .fan-t{color:var(--text);font-weight:800;font-size:14px;margin-bottom:4px}
+#imgov .sheet{max-width:min(960px,100%)}
+@media (min-width:900px){
+  main{max-width:1120px}
+  .fan-in{max-width:1088px}
+  header{padding-left:max(16px,env(safe-area-inset-left,0px),calc((100vw - 1120px)/2 + 16px));padding-right:max(16px,env(safe-area-inset-right,0px),calc((100vw - 1120px)/2 + 16px))}
+  #roster.on{display:grid;grid-template-columns:360px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px;align-items:start}
+  .r-add{grid-column:1;grid-row:1}
+  .r-list{grid-column:2;grid-row:1 / span 2}
+  .r-data{grid-column:1;grid-row:2}
+  .plist{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .plist li.empty{grid-column:1 / -1}
+  #lineup.on{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:28px;align-items:start}
+  .lu-top{grid-column:2;grid-row:1}
+  .pitch{grid-column:1;grid-row:1 / span 2}
+  .lu-bot{grid-column:2;grid-row:2}
+  .slot{width:min(86px,18.5%);font-size:15px}
+  .slot .lb{font-size:11px}
+  .slot .n{font-size:15px}
+  .slot .n.sm{font-size:12px}
+  .slot .fg{font-size:10px;padding:1px 6px}
+  .fl .fb{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><h1>수원삼성 이적시장 노트</h1><button class="themebtn" id="theme" aria-label="다크모드 전환">다크</button></div>
+  <div class="tabs">
+    <button class="tab on" data-tab="roster">선수 등록/삭제</button>
+    <button class="tab" data-tab="lineup">라인업 구성</button>
+    <button class="tab" data-tab="inout">IN &amp; OUT</button>
+  </div>
+</header>
+
+<main>
+  <!-- 선수 등록/삭제 -->
+  <section id="roster" class="panel on">
+    <div class="card r-add">
+      <div class="ph-row"><b id="phName"></b><span class="phtag" id="phTag"></span></div>
+      <div class="note" id="phNote" style="margin:6px 0 0"></div>
+      <div id="addBox" style="margin-top:12px">
+      <h2>선수 추가</h2>
+      <div class="row">
+        <select id="addPos" aria-label="포지션">
+          <option>FW</option><option>MF</option><option>DF</option><option>GK</option>
+        </select>
+        <input id="addName" type="text" placeholder="선수 이름" autocomplete="off">
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label class="chk"><input id="addForeign" type="checkbox"> 외국인</label>
+        <label class="chk"><input id="addLoan" type="checkbox"> 임대</label>
+        <label class="chk"><input id="addU22" type="checkbox"> U22</label>
+        <span style="flex:1"></span>
+        <button class="btn" id="addBtn">추가</button>
+      </div>
+      <div class="row" id="addBirthRow" style="margin-top:6px;display:none"><input id="addBirth" type="number" inputmode="numeric" placeholder="출생연도 (예: 2005)" min="1980" max="2030" style="width:100%"></div>
+      <div id="msg"></div>
+      </div>
+    </div>
+
+    <div class="card r-data">
+      <div class="data-h"><h2>내보내기 / 불러오기</h2>
+        <span style="display:flex;gap:6px"><button class="btn ghost sm" id="expBtn">내보내기</button><button class="btn ghost sm" id="impBtn">불러오기</button></span>
+      </div>
+      <input type="file" id="impFile" accept=".json,application/json" style="display:none">
+      <div id="dataMsg"></div>
+      <div class="row" id="impAsk" style="display:none;margin-top:8px;justify-content:flex-end">
+        <button class="btn ghost sm" id="impCancel">취소</button>
+        <button class="btn warn sm" id="impGo">덮어쓰고 불러오기</button>
+      </div>
+    </div>
+
+    <div class="card r-list">
+      <h2>선수단</h2>
+      <input id="search" type="text" placeholder="선수 이름 검색 (전체 포지션에서 찾아요)" autocomplete="off" style="width:100%;margin-bottom:10px">
+      <div class="pf" id="pf"></div>
+      <div class="sumline" id="sum"></div>
+      <ul class="plist" id="plist"></ul>
+    </div>
+  </section>
+
+  <!-- IN & OUT -->
+  <section id="inout" class="panel">
+    <div class="mk-row">
+      <div><h2 class="mk-t" id="mkName"></h2><div class="mk-sub" id="mkSub"></div></div>
+      <div class="mk-arrows"><button id="mkPrev" aria-label="이전 이적시장">‹</button><button id="mkNext" aria-label="다음 이적시장">›</button></div>
+    </div>
+    <div class="mk-tag" id="mkTag"></div>
+    <div class="card" id="inCard">
+      <div class="io-h"><h2>IN (추가한 선수)</h2><span class="io-badge in" id="inCnt">0명</span></div>
+      <ul class="plist" id="inList"></ul>
+    </div>
+    <div class="card" id="outCard">
+      <div class="io-h"><h2>OUT (삭제한 선수)</h2><span class="io-badge out" id="outCnt">0명</span></div>
+      <ul class="plist" id="outList"></ul>
+    </div>
+    <div class="card" id="awayCard">
+      <div class="io-h"><h2>임대 보낸 선수</h2><span class="io-badge" id="awayCnt" style="background:#7a4bc2">0명</span></div>
+      <ul class="plist" id="awayList"></ul>
+    </div>
+    <button class="btn" id="ioImg" style="width:100%;padding:13px;margin-bottom:4px">IN &amp; OUT 이미지 만들기</button>
+    <div class="note" id="ioImgMsg" style="margin-bottom:8px"></div>
+    <div class="card" id="seasonCard" style="display:none"><div class="empty">시즌 중에는 이적 기록이 없어요</div></div>
+    <div class="card" id="revCard" style="display:none">
+      <h2>선수 추가 / 삭제 (이전 기록 수정)</h2>
+      <div class="row">
+        <select id="rvPos" aria-label="포지션"><option>FW</option><option>MF</option><option>DF</option><option>GK</option></select>
+        <input id="rvName" type="text" placeholder="추가할 선수 이름" autocomplete="off">
+      </div>
+      <div class="row" style="margin-top:6px">
+        <label class="chk"><input id="rvForeign" type="checkbox"> 외국인</label>
+        <label class="chk"><input id="rvLoan" type="checkbox"> 임대</label>
+        <label class="chk"><input id="rvU22" type="checkbox"> U22</label>
+        <span style="flex:1"></span>
+        <button class="btn" id="rvAdd">추가</button>
+      </div>
+      <div class="row" id="rvBirthRow" style="margin-top:6px;display:none"><input id="rvBirth" type="number" inputmode="numeric" placeholder="출생연도 (예: 2005)" min="1980" max="2030" style="width:100%"></div>
+      <div id="rvMsg"></div>
+      <div class="row" style="margin-top:14px">
+        <select id="rvSel" aria-label="삭제할 선수" style="flex:1"></select>
+        <button class="btn ghost sm" id="rvDelCancel" style="display:none">취소</button>
+        <button class="btn ghost sm" id="rvDel">OUT으로 보내기</button>
+        <button class="btn sm" id="rvSend" style="display:none">임대 보냄</button>
+      </div>
+    </div>
+    <button class="btn fullbtn" id="mkEnd">이적시장 종료</button>
+    <button class="btn ghost fullbtn" id="mkCancel" style="display:none">취소</button>
+    <button class="btn fullbtn" id="mkStart" style="display:none">이적시장 시작</button>
+    <button class="btn fullbtn" id="mkGo" style="display:none">이 시점으로 돌아가기</button>
+    <button class="btn ghost fullbtn" id="mkTop" style="display:none">최신 상태로 돌아오기</button>
+    <button class="btn ghost fullbtn" id="mkSet" style="display:none">이 시점을 현재 시점으로 변경하기</button>
+    <button class="btn ghost fullbtn" id="mkSetCancel" style="display:none">취소</button>
+  </section>
+
+  <!-- 라인업 구성 -->
+  <section id="lineup" class="panel">
+    <div class="lu-top">
+    <div class="stats">
+      <div class="stat" id="stS">선발<b>0/11</b></div>
+      <div class="stat" id="stB">벤치<b>0/9</b></div>
+      <div class="stat" id="stF">외국인<b>0/5</b></div>
+      <div class="stat" id="stU">U22<b>0/2</b></div>
+    </div>
+    <div class="fm">
+      <button class="seg" data-b="4">4백</button>
+      <button class="seg" data-b="3">3백</button>
+      <span class="sp"></span>
+      <div class="fmb">
+        <button class="btn ghost sm" id="swapBtn">자리 바꾸기</button>
+        <button class="btn ghost sm" id="clearCancel" style="display:none">취소</button>
+        <button class="btn ghost sm" id="clearLineup">라인업 비우기</button>
+      </div>
+    </div>
+    <div class="modes">
+      <button data-m="entry" class="on">경기엔트리 구성</button>
+      <button data-m="double">더블스쿼드 구성</button>
+    </div>
+    <div class="fl" id="fl"></div>
+    <div class="note" id="fmCur" style="margin:0 2px 10px"></div>
+    <div class="note" id="luMsg" style="margin:-4px 2px 10px;color:var(--red)"></div>
+    </div>
+    <div class="pitch" id="pitch">
+      <div class="ln mid"></div><div class="ln cc"></div><div class="ln bt"></div><div class="ln bb"></div>
+    </div>
+    <div class="lu-bot">
+    <div class="card benchbar" id="benchBar" style="margin-top:12px">
+      <span class="bb-t">벤치<b id="bbCnt">0/9</b></span>
+      <button class="btn ghost sm" id="benchOpen">벤치명단 추가하기</button>
+    </div>
+    <div class="card" id="benchCard" style="margin-top:12px;display:none">
+      <div class="io-h"><h2 id="benchT">벤치 (9명)</h2><button class="btn ghost sm" id="benchClose">접기</button></div>
+      <div class="bench" id="bench"></div>
+      <div class="note">U22:선발+벤치 2명:교체명단 9명<br>U22:선발+벤치 1명:교체명단 8명<br>U22:선발+벤치 0명:교체명단 7명</div>
+    </div>
+    <button class="btn" id="saveImg" style="width:100%;padding:13px">라인업 이미지 만들기</button>
+    <button class="btn ghost" id="copyTxt" style="width:100%;padding:13px;margin-top:8px">라인업 텍스트로 복사하기</button>
+    <div class="note" id="imgMsg"></div>
+    </div>
+  </section>
+</main>
+<footer class="fan">
+  <div class="fan-in">
+    <p class="fan-t">이 사이트는 수원삼성 블루윙즈 공식 웹사이트가 아니에요.</p>
+    <p>팬이 만든 비공식 사이트이며 <span style="white-space:nowrap">구단과는 관련이 없습니다.</span><br>최초 등록된 선수 명단은 26시즌 마지막 경기 종료 시점입니다.<br>선수 명단은 영입, 방출 같은 스쿼드 변동은 자동으로 반영되지 않으니 사용자가 직접 선수를 추가하고 삭제해 주세요.<br>입력한 내용은 이 브라우저에만 저장됩니다.</p>
+  </div>
+</footer>
+
+<div id="imgov" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="hd"><h3 id="imgTitle">라인업 이미지</h3><button class="btn sm ghost" id="imgDl">다운로드</button><button class="btn sm" id="imgClose">닫기</button></div>
+    <div class="bd"><div class="note" style="margin:0 0 8px">다운로드 버튼을 누르거나, 이미지를 길게 눌러(PC는 오른쪽 클릭) 저장하세요.</div></div>
+    <div class="ls"><img id="imgOut" alt="라인업 이미지" style="width:100%;height:auto;display:block;border-radius:10px"></div>
+  </div>
+</div>
+
+<div id="ov" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="hd">
+      <h3 id="pkTitle">선수 선택</h3>
+      <button class="btn warn sm" id="pkClear">해제</button>
+      <button class="btn sm" id="pkClose">닫기</button>
+    </div>
+    <div class="bd">
+      <input id="pkSearch" type="text" placeholder="이름 검색" autocomplete="off" style="width:100%">
+      <div class="chips" id="pkChips"></div>
+      <div class="note" id="pkMsg" style="color:var(--red);margin:0 2px 6px"></div>
+    </div>
+    <div class="ls" id="pkList"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var POS=['GK','DF','MF','FW'];
+var KEY='bw-winter-transfer-v1';
+/* 선수 데이터 저장 칸. 이전 버전 파일은 임대 정보를 지우고 저장하므로 분리함 */
+var DKEY='bw-winter-transfer-v2';
+var PCOL={GK:'#e0a100',DF:'#2b8a4b',MF:'#2f6fd0',FW:'#d3202f'};
+
+/* 수원삼성 공식 선수단 기준 (이상민만 FW→DF) */
+var DEFAULTS=[
+ ['GK','김민준'],['GK','양형모'],['GK','김준홍'],['GK','이경준'],
+ ['DF','모경빈'],['DF','송주훈'],['DF','고종현'],['DF','이준재'],['DF','여민준'],['DF','정성민'],['DF','최지묵'],['DF','홍정호'],
+ ['DF','이건희'],['DF','윤근영'],['DF','정동윤'],['DF','박대원'],['DF','홍상원'],['DF','한현서'],['DF','이상민'],
+ ['MF','임지훈'],['MF','헤이스',1],['MF','정호연',0,1],['MF','박현빈'],['MF','강현묵'],['MF','김성주'],['MF','고승범'],['MF','김민우',0,1],['MF','이준우'],['MF','김지성'],
+ ['FW','르본',1],['FW','페신',1],['FW','강성진'],['FW','김주찬'],['FW','브루노 실바',1],['FW','루이스',1],['FW','김지현'],['FW','김지호'],['FW','김결'],['FW','두비츠카스',1],['FW','김도연']
+];
+
+/* 26시즌 개막 때부터 임대 가 있는 선수: OUT에는 없고 '임대 보낸 선수'에만 있음 */
+var AWAY0=[['DF','장석환',2004],['DF','곽성훈',2006]];
+
+/* 27시즌 기준 U22(2005년생 이후) 선수의 출생연도 */
+var BIRTH0={'이건희':2005,'임지훈':2005,'김결':2005,'김도연':2005,'이경준':2006,'고종현':2006,'김성주':2006,'모경빈':2007,'여민준':2007,'홍상원':2007,'김지성':2008,'이준우':2008};
+function applyBirths(list){
+  if(!Array.isArray(list))return;
+  list.forEach(function(p){
+    if(p&&p.birth===undefined){
+      var d=(p.id>=1&&p.id<=DEFAULTS.length)?DEFAULTS[p.id-1]:null;
+      p.birth=(d&&d[1]===p.name&&BIRTH0[p.name])?BIRTH0[p.name]:null;
+    }
+  });
+}
+function cleanPlayers(list){
+  if(!Array.isArray(list))return [];
+  return list.filter(function(p){return p&&typeof p.id==='number'&&POS.indexOf(p.pos)>=0&&typeof p.name==='string'&&p.name;}).map(function(p){
+    var b=(typeof p.birth==='number'&&isFinite(p.birth)&&p.birth>=1950&&p.birth<=2100)?Math.floor(p.birth):null;
+    return {id:p.id,pos:p.pos,name:p.name,foreign:!!p.foreign,loan:!!p.loan,permAt:typeof p.permAt==='number'?p.permAt:null,loanOut:!!p.loanOut,sold:!!p.sold,saleAdded:!!p.saleAdded,quiet:!!p.quiet,back:typeof p.back==='number'?p.back:null,birth:b};
+  });
+}
+/* 시즌 연도: 27 겨울/27 여름 이적시장과 그 사이 시즌 중 = 27시즌, 28 겨울부터 28시즌 */
+function phYear(p){return 27+Math.floor((p.i||0)/2);}
+function u22From(y){return 2000+y-22;}
+function isU22(p,y){return !!p&&typeof p.birth==='number'&&p.birth>=u22From(y);}
+function loanTag(p){return p.loan?'<span class="loan">임대</span>':'';}
+function badges(p,y){return p.loan?'<wbr><span style="white-space:nowrap">'+loanTag(p)+u22Tag(p,y)+'</span>':u22Tag(p,y);}
+function u22Tag(p,y){return isU22(p,y)?'<span class="u22t">U22('+p.birth+')</span>':'';}
+/* U22 체크 → 출생연도 입력. U22가 아니면 출생연도는 저장하지 않음 */
+function readBirth(chkId,inId){
+  if(!$(chkId).checked)return {ok:true,v:null};
+  var v=$(inId).value.trim(),n=parseInt(v,10),y=curYear();
+  if(!/^\d{4}$/.test(v)||n<1980||n>2030)return {ok:false,err:'출생연도를 4자리 숫자로 입력해 주세요. (예: '+u22From(y)+')'};
+  if(n<u22From(y))return {ok:false,err:y+'시즌 U22는 '+u22From(y)+'년생 이후만 가능해요.'};
+  return {ok:true,v:n};
+}
+function bindU22(chkId,rowId,inId){
+  $(chkId).addEventListener('change',function(){
+    $(rowId).style.display=this.checked?'':'none';
+    if(this.checked)$(inId).focus();else $(inId).value='';
+  });
+}
+function resetU22(chkId,rowId,inId){$(chkId).checked=false;$(rowId).style.display='none';$(inId).value='';}
+
+var FDEF={
+ '442':[4,4,2],'433':[4,3,3],'4231':[4,2,3,1],'4123':[4,1,2,3],'4141':[4,1,4,1],
+ '352':[3,5,2],'343':[3,4,3],'3412':[3,4,1,2],'3142':[3,1,4,2]
+};
+var BACKS={'4':['442','433','4231','4123','4141'],'3':['352','343','3412','3142']};
+function fname(k){return String(k).split('').join('-');}
+var XSP={1:[50],2:[37,63],3:[16,50,84],4:[13,37,63,87],5:[10,30,50,70,90]};
+var L_DF={3:['LCB','CB','RCB'],4:['LB','LCB','RCB','RB']};
+var L_FW={1:['ST'],2:['LS','RS'],3:['LW','ST','RW']};
+var L_MID={1:['CM'],2:['LCM','RCM'],3:['LCM','CM','RCM'],4:['LM','LCM','RCM','RM'],5:['LM','LCM','CM','RCM','RM']};
+var L_DM={1:['DM'],2:['LDM','RDM']};
+var L_AM={1:['CAM'],2:['LAM','RAM'],3:['LW','CAM','RW']};
+function buildForm(counts){
+  var b3=counts[0]===3,nL=counts.length,out=[{l:'GK',g:'GK',x:50,y:89}];
+  counts.forEach(function(n,i){
+    var g,ls;
+    if(i===0){g='DF';ls=L_DF[n];}
+    else if(i===nL-1){g='FW';ls=L_FW[n];}
+    else{
+      g='MF';var mi=i-1,multi=nL-2>1;
+      if(!multi||(mi===0?n>2:n>=4)){ls=L_MID[n].slice();if(b3&&n>=4){ls[0]='LWB';ls[n-1]='RWB';}}
+      else if(mi===0){ls=L_DM[n];}
+      else if(n===2&&counts[i-1]===1){ls=L_MID[2];}
+      else{ls=L_AM[n];}
+    }
+    var xs=(i===0&&n===3)?[24,50,76]:XSP[n];
+    var y=Math.round((68-i*(57/(nL-1)))*10)/10;
+    for(var k=0;k<n;k++)out.push({l:ls[k],g:g,x:xs[k],y:y});
+  });
+  return out;
+}
+var FORMS={};
+Object.keys(FDEF).forEach(function(k){FORMS[k]=buildForm(FDEF[k]);});
+/* 직접 맞춰 둔 위치 유지 */
+FORMS['442']=[
+  {l:'GK',g:'GK',x:50,y:89},
+  {l:'LB',g:'DF',x:13,y:65},{l:'LCB',g:'DF',x:37,y:69},{l:'RCB',g:'DF',x:63,y:69},{l:'RB',g:'DF',x:87,y:65},
+  {l:'LM',g:'MF',x:13,y:42},{l:'LCM',g:'MF',x:37,y:45},{l:'RCM',g:'MF',x:63,y:45},{l:'RM',g:'MF',x:87,y:42},
+  {l:'LS',g:'FW',x:37,y:17},{l:'RS',g:'FW',x:63,y:17}
+];
+FORMS['4231']=[
+  {l:'GK',g:'GK',x:50,y:89},
+  {l:'LB',g:'DF',x:13,y:65},{l:'LCB',g:'DF',x:37,y:69},{l:'RCB',g:'DF',x:63,y:69},{l:'RB',g:'DF',x:87,y:65},
+  {l:'LDM',g:'MF',x:37,y:47},{l:'RDM',g:'MF',x:63,y:47},
+  {l:'LW',g:'MF',x:14,y:29},{l:'CAM',g:'MF',x:50,y:29},{l:'RW',g:'MF',x:86,y:29},
+  {l:'ST',g:'FW',x:50,y:10}
+];
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var FG='<span class="fg">Foreign</span>',FGH='<span class="fg kr">Korean</span>';
+function norm(s){return String(s).replace(/\s+/g,'').toLowerCase();}
+function $(id){return document.getElementById(id);}
+
+function cl(o){return JSON.parse(JSON.stringify(o));}
+function defaultState(){
+  var roster=DEFAULTS.map(function(d,i){return {id:i+1,pos:d[0],name:d[1],foreign:!!d[2],loan:!!d[3],birth:BIRTH0[d[1]]||null};});
+  var away0=AWAY0.map(function(d,i){return {id:roster.length+i+1,pos:d[0],name:d[1],foreign:false,loan:false,birth:d[2]};});
+  var lineup={formation:'442',anchor:{formation:'442',starters:new Array(11).fill(null)},starters:new Array(11).fill(null),bench:new Array(9).fill(null)};
+  return {nextId:roster.length+away0.length+1,patches:{jiho:1,swap1:1,away0:1,away1:1},phases:[{t:'W',i:0,base:cl(roster),roster:cl(roster),away:cl(away0),lineup:cl(lineup)}],top:0,cur:0,roster:roster,away:cl(away0),lineup:lineup};
+}
+function load(){
+  try{
+    var raw=localStorage.getItem(DKEY)||localStorage.getItem(KEY);
+    if(raw){
+      var s=JSON.parse(raw);
+      if(s&&Array.isArray(s.roster)&&s.lineup&&Array.isArray(s.lineup.starters)&&Array.isArray(s.lineup.bench)){
+        while(s.lineup.starters.length<11)s.lineup.starters.push(null);
+        while(s.lineup.bench.length<9)s.lineup.bench.push(null);
+        s.lineup.starters=s.lineup.starters.slice(0,11);
+        s.lineup.bench=s.lineup.bench.slice(0,9);
+        if(!FORMS[s.lineup.formation])s.lineup.formation='442';
+        var an=s.lineup.anchor;
+        if(!an||!FORMS[an.formation]||!Array.isArray(an.starters)||an.starters.length!==11){s.lineup.anchor={formation:s.lineup.formation,starters:s.lineup.starters.slice()};}
+        if(!s.patches)s.patches={};
+        if(!s.patches.jiho){
+          s.roster.forEach(function(p){if(p.name==='김지호'&&p.pos==='DF')p.pos='FW';});
+          s.patches.jiho=1;
+        }
+        if(!s.patches.swap1){
+          s.roster.forEach(function(p){
+            if(p.name==='페신'&&p.pos==='MF')p.pos='FW';
+            else if(p.name==='헤이스'&&p.pos==='FW')p.pos='MF';
+          });
+          s.patches.swap1=1;
+        }
+        if(!Array.isArray(s.phases)||!s.phases.length){
+          var bs=Array.isArray(s.base)?s.base:DEFAULTS.map(function(d,i){return {id:i+1,pos:d[0],name:d[1],foreign:!!d[2]};});
+          s.phases=[{t:'W',i:0,base:bs,roster:cl(s.roster),lineup:cl(s.lineup)}];
+          s.top=0;s.cur=0;
+        }
+        /* 김민우·정호연은 완전이적한 기록(permAt)이 없으면 항상 임대 */
+        var mark=function(list){if(Array.isArray(list))list.forEach(function(p){var d=p&&DEFAULTS[p.id-1];if(d&&d[3]&&d[1]===p.name&&typeof p.permAt!=='number')p.loan=true;});};
+        mark(s.roster);s.phases.forEach(function(p){mark(p.roster);mark(p.base);});
+        /* 첫 기록은 항상 27 겨울 이적시장(0번)부터 시작하도록 번호를 맞춤 */
+        var off=s.phases[0].i||0;
+        if(off>0)s.phases.forEach(function(p){if(typeof p.i==='number')p.i-=off;});
+        if(typeof s.top!=='number'||s.top<0||s.top>=s.phases.length)s.top=s.phases.length-1;
+        if(typeof s.cur!=='number'||s.cur<0||s.cur>=s.phases.length)s.cur=s.top;
+        s.phases.forEach(function(p){if(!p.roster)p.roster=cl(s.roster);if(!p.lineup)p.lineup=cl(s.lineup);});
+        applyBirths(s.roster);s.phases.forEach(function(p){applyBirths(p.roster);applyBirths(p.base);});
+        s.roster=cleanPlayers(s.roster);
+        var mx=0;
+        s.roster.forEach(function(p){if(p.id>mx)mx=p.id;});
+        s.phases.forEach(function(p){
+          p.roster=cleanPlayers(p.roster);if(p.base)p.base=cleanPlayers(p.base);
+          p.roster.concat(p.base||[]).forEach(function(q){if(q.id>mx)mx=q.id;});
+        });
+        var carry=[];
+        s.phases.forEach(function(p){
+          if(Array.isArray(p.away)){p.away=cleanPlayers(p.away);carry=cl(p.away);return;}
+          /* 이전 버전에서 '임대이적'으로 표시해 둔 선수를 복귀칸으로 옮김 */
+          (p.base||[]).forEach(function(q){
+            var has=function(x){return x.id===q.id;};
+            if(q.loanOut&&!p.roster.some(has)&&!carry.some(has))carry.push(cl(q));
+          });
+          p.away=cl(carry);
+        });
+        if(!s.patches.away0){
+          var mx0=mx;s.phases.forEach(function(p){p.away.forEach(function(q){if(q.id>mx0)mx0=q.id;});});
+          AWAY0.forEach(function(d){
+            var same=function(q){return q.pos===d[0]&&norm(q.name)===norm(d[1]);};
+            var id=++mx0;
+            s.phases.forEach(function(p){
+              if(p.roster.some(same)||p.away.some(same)||(p.base||[]).some(same))return;
+              p.away.push({id:id,pos:d[0],name:d[1],foreign:false,loan:false,permAt:null,loanOut:false,sold:false,saleAdded:false,quiet:false,back:null,birth:d[2]});
+            });
+          });
+          s.patches.away0=1;
+        }
+        if(!s.patches.away1){
+          var fixB=function(l){(l||[]).forEach(function(q){AWAY0.forEach(function(d){if(q.pos===d[0]&&norm(q.name)===norm(d[1])&&(q.birth==null))q.birth=d[2];});});};
+          fixB(s.roster);s.phases.forEach(function(p){fixB(p.roster);fixB(p.base);fixB(p.away);});
+          s.patches.away1=1;
+        }
+        s.away=cl(s.phases[s.cur].away);
+        s.phases.forEach(function(p){p.away.forEach(function(q){if(q.id>mx)mx=q.id;});});
+        s.nextId=Math.max(typeof s.nextId==='number'?s.nextId:0,mx+1);
+        return s;
+      }
+    }
+  }catch(e){}
+  return defaultState();
+}
+var state=load();
+function statOf(roster,away,id){
+  var f=function(l){return (l||[]).filter(function(p){return p.id===id;})[0];},p=f(roster);
+  if(p)return {k:p.loan?'R1':'R0',p:p};
+  p=f(away);return p?{k:'A',p:p}:{k:'N',p:null};
+}
+/* k번째 기록에서 바뀐 선수를 그 뒤 기록에도 똑같이 적용. 뒤에서 따로 바꾼 선수는 그대로 둠 */
+function carryForward(k){
+  var ph=state.phases[k],ids={};
+  [ph.roster,ph.away,state.roster,state.away].forEach(function(l){(l||[]).forEach(function(p){ids[p.id]=1;});});
+  Object.keys(ids).forEach(function(key){
+    var id=+key,o=statOf(ph.roster,ph.away,id),n=statOf(state.roster,state.away,id);
+    if(o.k===n.k)return;
+    var other=function(p){return p.id!==id;};
+    var start=function(){var c=cl(n.p);c.back=null;return c;};
+    for(var j=k+1;j<state.phases.length;j++){
+      var q=state.phases[j];q.away=q.away||[];
+      if(n.k==='N'){q.roster=q.roster.filter(other);q.away=q.away.filter(other);if(q.base)q.base=q.base.filter(other);continue;}
+      var c=statOf(q.roster,q.away,id);
+      if(c.k!==o.k){
+        if(c.k===n.k&&n.k!=='A'&&q.base){c.p.back=null;q.base=q.base.filter(other).concat(start());}
+        break;
+      }
+      if(o.k==='N'&&q.roster.concat(q.away).some(function(p){return p.pos===n.p.pos&&norm(p.name)===norm(n.p.name);}))break;
+      q.roster=q.roster.filter(other);q.away=q.away.filter(other);if(q.base)q.base=q.base.filter(other);
+      if(n.k==='A')q.away.push(cl(n.p));
+      else{q.roster.push(cl(n.p));if(q.base)q.base.push(start());}
+    }
+  });
+}
+function save(){try{var p=state.phases&&state.phases[state.cur];if(p){if(state.cur<state.top)carryForward(state.cur);p.roster=cl(state.roster);p.away=cl(state.away);p.lineup=cl(state.lineup);}localStorage.setItem(DKEY,JSON.stringify(state));}catch(e){}}
+function byId(id){for(var i=0;i<state.roster.length;i++){if(state.roster[i].id===id)return state.roster[i];}return null;}
+var DBL_MAX=4,luDmsg='';
+/* 선수가 삭제돼 새로 주전이 된 외국인 때문에 주전 외국인이 5명을 넘으면, 그 외국인을 자리 맨 뒤(3순위)로 보냄 */
+function demoteForeign(arrs,cand){
+  var moved=[];
+  for(var n=cand.length-1;n>=0&&dblForeignOf(arrs)>5;n--){
+    var a=arrs[cand[n]],k=-1;
+    for(var j=1;j<a.length;j++){var q=byId(a[j]);if(q&&!q.foreign){k=j;break;}}
+    if(k<0)continue;
+    var f=a[0];a.splice(0,1);a.push(f);
+    var kk=k-1;if(kk>0){var x=a.splice(kk,1)[0];a.unshift(x);}
+    moved.push(byId(f).name);
+  }
+  return moved;
+}
+function dropGone(arrs){
+  var cand=[];
+  var out=arrs.map(function(a,i){
+    a=Array.isArray(a)?a:[];
+    var first=a[0],b=a.filter(function(id){return id!=null&&byId(id);}).slice(0,DBL_MAX);
+    if(first!=null&&b.length&&b[0]!==first&&byId(b[0])&&byId(b[0]).foreign)cand.push(i);
+    return b;
+  });
+  return {arrs:out,cand:cand};
+}
+function fixLineup(L){
+  luDmsg='';
+  if(!FORMS[L.dform])L.dform=FORMS[L.formation]?L.formation:'442';
+  if(L.mode!=='double')L.mode='entry';
+  if(!Array.isArray(L.dbl))L.dbl=[];
+  while(L.dbl.length<11)L.dbl.push([]);
+  var dg=dropGone(L.dbl.slice(0,11));L.dbl=dg.arrs;
+  var mv=demoteForeign(L.dbl,dg.cand);
+  if(mv.length)luDmsg='외국인 5명을 넘어서 '+mv.join(', ')+' 선수를 3순위(맨 뒤)로 옮겼어요.';
+  var over=dblForeignOf(L.dbl);
+  if(over>5)luDmsg='더블스쿼드 주전 외국인이 '+over+'명이에요. 5명까지만 가능하니 외국인 주전을 다른 선수로 바꿔 주세요.'+(mv.length?' ('+mv.join(', ')+' 선수는 3순위로 옮겼어요.)':'');
+  var seen={};
+  L.dbl=L.dbl.map(function(a){return a.filter(function(id){if(seen[id])return false;seen[id]=1;return true;});});
+  var an=L.danchor;
+  if(!an||!FORMS[an.formation]||!Array.isArray(an.dbl)||an.dbl.length!==11)L.danchor={formation:L.dform,dbl:L.dbl.map(function(a){return a.slice();})};
+  else{var ag=dropGone(an.dbl);an.dbl=ag.arrs;demoteForeign(an.dbl,ag.cand);}
+}
+function sanitizeLineup(){
+  fixLineup(state.lineup);
+  ['starters','bench'].forEach(function(k){
+    state.lineup[k]=state.lineup[k].map(function(id){return (id!=null&&byId(id))?id:null;});
+  });
+  var an=state.lineup.anchor;
+  if(an)an.starters=an.starters.map(function(id){return (id!=null&&byId(id))?id:null;});
+  normalizeBench();
+}
+function curYear(){return phYear(state.phases[state.cur]);}
+function u22Count(){var y=curYear();return placedIds().filter(function(id){return isU22(byId(id),y);}).length;}
+function benchCap(){return 9;}
+/* K리그 규정: 선발+교체 20명 중 U22가 아닌 선수는 최대 18명 (U22 0명=벤치 7, 1명=8, 2명=9) */
+var NONU22_MAX=18;
+function nonU22Count(){var y=curYear();return placedIds().filter(function(id){var p=byId(id);return p&&!isU22(p,y);}).length;}
+/* U22 기준이 바뀌어 18명을 넘으면 벤치 뒤쪽의 비U22 선수부터 뺌 */
+function normalizeBench(){
+  var L=state.lineup,y=curYear(),dropped=[],guard=0;
+  while(nonU22Count()>NONU22_MAX&&guard++<20){
+    var k=-1;
+    for(var i=L.bench.length-1;i>=0;i--){var p=L.bench[i]!=null?byId(L.bench[i]):null;if(p&&!isU22(p,y)){k=i;break;}}
+    if(k<0)break;
+    dropped.push(L.bench[k]);L.bench[k]=null;
+  }
+  return dropped;
+}
+function setAnchor(){
+  var L=state.lineup;
+  if(L.mode==='double')L.danchor={formation:L.dform,dbl:L.dbl.map(function(a){return a.slice();})};
+  else L.anchor={formation:L.formation,starters:L.starters.slice()};
+}
+/* 더블스쿼드: 각 자리 맨 위 선수가 주전 */
+function dblStarterIds(){return state.lineup.dbl.map(function(a){return a[0];}).filter(function(x){return x!=null;});}
+function dblAllIds(){return [].concat.apply([],state.lineup.dbl);}
+function dblForeignOf(arrs){return arrs.filter(function(a){var p=a.length?byId(a[0]):null;return p&&p.foreign;}).length;}
+function dblU22(){var y=curYear();return dblStarterIds().filter(function(id){return isU22(byId(id),y);}).length;}
+sanitizeLineup();
+
+/* ---------- 다크모드 ---------- */
+function applyTheme(t){document.documentElement.setAttribute('data-theme',t);$('theme').textContent=t==='dark'?'화이트':'다크';}
+var theme=(function(){
+  try{var t=localStorage.getItem(KEY+'-theme');if(t==='dark'||t==='light')return t;}catch(e){}
+  return (window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+})();
+applyTheme(theme);
+$('theme').addEventListener('click',function(){
+  theme=theme==='dark'?'light':'dark';applyTheme(theme);
+  try{localStorage.setItem(KEY+'-theme',theme);}catch(e){}
+});
+
+/* ---------- 탭 ---------- */
+var tabs=document.querySelectorAll('.tab');
+Array.prototype.forEach.call(tabs,function(t){
+  t.addEventListener('click',function(){
+    Array.prototype.forEach.call(tabs,function(x){x.classList.toggle('on',x===t);});
+    $('roster').classList.toggle('on',t.dataset.tab==='roster');
+    $('lineup').classList.toggle('on',t.dataset.tab==='lineup');
+    $('inout').classList.toggle('on',t.dataset.tab==='inout');
+    if(t.dataset.tab==='lineup')renderLineup();
+    if(t.dataset.tab==='roster')renderRoster();
+    if(t.dataset.tab==='inout'){disarmAll();viewIdx=state.cur;renderInout();}
+    window.scrollTo(0,0);
+  });
+});
+
+/* ---------- 선수 등록/삭제 ---------- */
+var posFilter='FW';
+var delArm=null,permArm=null;
+function unpermBtns(p,armed){
+  return '<button class="btn sm'+(armed?' warn':'')+'" data-unperm="'+p.id+'">'+(armed?'정말 영입 취소':'완전영입 취소')+'</button>'+(armed?'<button class="btn sm ghost" data-permcancel="1">닫기</button>':'');
+}
+/* 완전이적 취소 → 다시 임대 */
+function undoPermanent(id){
+  var back=function(q){if(q.id===id){q.loan=true;q.permAt=null;}};
+  state.roster.forEach(back);(curPhase().base||[]).forEach(back);
+  save();
+}
+function plain(p){return {id:p.id,pos:p.pos,name:p.name,foreign:!!p.foreign,loan:false,birth:p.birth==null?null:p.birth};}
+function dropAway(id){state.away=state.away.filter(function(p){return p.id!==id;});}
+/* 명단에서 빼기. 이번 이적시장에 임대 복귀한 선수를 빼면 복귀를 취소해 복귀칸으로 돌려보냄 */
+function removePlayer(id){
+  var p=byId(id);
+  state.roster=state.roster.filter(function(q){return q.id!==id;});
+  if(p&&p.back===curPhase().i){dropAway(id);state.away.push(plain(p));}
+}
+/* 삭제했을 때 어떻게 되는지에 따라 구분 */
+function delKind(id){
+  var p=byId(id),ph=curPhase();
+  if(p&&p.back===ph.i)return 'back';
+  if(!(ph.base||[]).some(function(q){return q.id===id;}))return 'new';
+  return p&&p.loan?'loan':'own';
+}
+var DEL_LABEL={own:'완전이적',loan:'정말 원소속 복귀',new:'정말 추가 취소'};
+var delChoice=null; /* 'sell' | 'send' */
+function delBtns(id,armed,attr,cancel){
+  if(!armed)return '<button class="btn sm ghost" '+attr+'="'+id+'">삭제</button>';
+  var k=delKind(id);
+  var h;
+  if(k==='back')h=delChoice==='sell'?'<button class="btn sm warn" data-sellback="'+id+'">정말 완전이적</button>'
+    :'<button class="btn sm warn" data-pick="sell">완전이적</button><button class="btn sm" '+attr+'="'+id+'">복귀 취소</button>';
+  else if(k==='new'&&!(byId(id)||{}).loan){
+    h=delChoice==='send'?'<button class="btn sm warn" data-send="'+id+'">정말 임대 보냄</button>'
+      :'<button class="btn sm warn" '+attr+'="'+id+'">'+DEL_LABEL.new+'</button><button class="btn sm" data-pick="send">임대 보냄</button>';
+  }
+  else if(k!=='own')h='<button class="btn sm warn" '+attr+'="'+id+'">'+DEL_LABEL[k]+'</button>';
+  else if(delChoice==='sell')h='<button class="btn sm warn" '+attr+'="'+id+'">정말 완전이적</button>';
+  else if(delChoice==='send')h='<button class="btn sm warn" data-send="'+id+'">정말 임대 보냄</button>';
+  else h='<button class="btn sm warn" data-pick="sell">완전이적</button><button class="btn sm" data-pick="send">임대 보냄</button>';
+  return h+'<button class="btn sm ghost" '+cancel+'="1">취소</button>';
+}
+/* 명단에서 빼면서 바로 임대 보냄 */
+function sendOnLoan(id){
+  var p=byId(id),k=delKind(id);if(!p||(k!=='own'&&!(k==='new'&&!p.loan)))return;
+  (curPhase().base||[]).forEach(function(q){if(q.id===id)q.loanOut=true;});
+  dropAway(id);state.away.push(plain(p));
+  removePlayer(id);sanitizeLineup();save();
+}
+/* 이번에 임대 복귀한 선수를 타팀으로 완전이적 */
+function sellReturned(id){
+  var p=byId(id);if(!p||delKind(id)!=='back')return;
+  var d=plain(p);d.saleAdded=true;d.sold=true;d.quiet=true;
+  removePlayer(id);dropAway(id);curPhase().base.push(d);
+  sanitizeLineup();save();
+}
+/* 4. 임대 보냈거나 OUT에 있는 선수는 새로 등록하지 못하게 함 */
+function goneMsg(pos,name){
+  var same=function(p){return p.pos===pos&&norm(p.name)===norm(name);};
+  var out=(curPhase().base||[]).filter(function(p){return same(p)&&!byId(p.id);})[0];
+  if(out&&out.sold)return '이번에 타팀으로 이적한 선수예요. IN & OUT 탭의 OUT에서 \'이적 취소\'를 눌러 주세요.';
+  if(state.away.some(same))return '임대 보낸 선수예요. IN & OUT 탭의 \'수원 복귀\'를 눌러 주세요.';
+  if(out)return 'OUT에 있는 선수예요. IN & OUT 탭에서 \'삭제 취소\'를 눌러 주세요.';
+  return '';
+}
+function permBtns(p,armed){
+  if(!p.loan)return '';
+  return '<button class="btn sm'+(armed?' warn':'')+'" data-perm="'+p.id+'">'+(armed?'정말 완전영입':'완전영입')+'</button>'+(armed?'<button class="btn sm ghost" data-permcancel="1">취소</button>':'');
+}
+/* 임대 → 완전이적. 이번 이적시장의 기준 명단에도 반영해 삭제 후 복구해도 임대로 되돌아가지 않게 함 */
+function makePermanent(id){
+  var p=byId(id);if(!p)return;
+  var i=curPhase().i;p.loan=false;p.permAt=i;
+  (curPhase().base||[]).forEach(function(q){if(q.id===id){q.loan=false;q.permAt=i;}});
+  save();
+}
+function setMsg(t,err){var m=$('msg');m.textContent=t||'';m.className=err?'err':'';}
+
+function renderRoster(){
+  var lk=rosterLocked();updatePhaseBanner();
+  var q=norm($('search').value);
+  var counts={GK:0,DF:0,MF:0,FW:0};
+  state.roster.forEach(function(p){counts[p.pos]++;});
+  var pf=$('pf');
+  pf.className='pf'+(q?' dim':'');
+  pf.innerHTML=['FW','MF','DF','GK'].map(function(p){
+    return '<button data-p="'+p+'" class="'+(!q&&posFilter===p?'on':'')+'">'+p+'<small>'+counts[p]+'명</small></button>';
+  }).join('');
+  Array.prototype.forEach.call(pf.querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){posFilter=b.dataset.p;$('search').value='';delArm=null;permArm=null;renderRoster();});
+  });
+
+  var list;
+  if(q){list=state.roster.filter(function(p){return norm(p.name).indexOf(q)>=0;});}
+  else{list=state.roster.filter(function(p){return p.pos===posFilter;});}
+  list=list.slice().sort(function(a,b){return a.name.localeCompare(b.name,'ko');});
+
+  var fCount=state.roster.filter(function(p){return p.foreign;}).length;
+  var yr=curYear(),uCount=state.roster.filter(function(p){return isU22(p,yr);}).length;
+  $('sum').textContent=(q?'검색 결과 '+list.length+'명':posFilter+' '+list.length+'명')+' · 전체 '+state.roster.length+'명 · 외국인 '+fCount+'명 · U22 '+uCount+'명 ('+u22From(yr)+'년생 이후)';
+
+  var ul=$('plist');
+  if(!list.length){ul.innerHTML='<li class="empty">'+(q?'검색 결과가 없어요':'이 포지션에 선수가 없어요')+'</li>';return;}
+  ul.innerHTML=list.map(function(p){
+    var armed=delArm===p.id;
+    return '<li><span class="pos '+p.pos+'">'+p.pos+'</span><span class="nm">'+esc(p.name)+badges(p,yr)+(p.foreign?'<span class="forg">Foreign</span>':'')+'</span>'+
+      '<span style="display:flex;gap:6px">'+(lk?'':(armed?'':permBtns(p,permArm===p.id))+(permArm===p.id?'':delBtns(p.id,armed,'data-del','data-cancel')))+'</span></li>';
+  }).join('');
+  Array.prototype.forEach.call(ul.querySelectorAll('[data-cancel]'),function(b){
+    b.addEventListener('click',function(){delArm=null;renderRoster();});
+  });
+  Array.prototype.forEach.call(ul.querySelectorAll('[data-permcancel]'),function(b){
+    b.addEventListener('click',function(){permArm=null;renderRoster();});
+  });
+  Array.prototype.forEach.call(ul.querySelectorAll('[data-perm]'),function(b){
+    b.addEventListener('click',function(){
+      var id=parseInt(b.dataset.perm,10);
+      if(permArm!==id){permArm=id;delArm=null;renderRoster();return;}
+      var p=byId(id);permArm=null;makePermanent(id);
+      setMsg(p?p.name+' 선수를 완전영입했어요.':'');renderRoster();
+    });
+  });
+  Array.prototype.forEach.call(ul.querySelectorAll('[data-pick]'),function(b){
+    b.addEventListener('click',function(){delChoice=b.dataset.pick;renderRoster();});
+  });
+  Array.prototype.forEach.call(ul.querySelectorAll('[data-sellback]'),function(b){
+    b.addEventListener('click',function(){delArm=null;sellReturned(parseInt(b.dataset.sellback,10));renderRoster();});
+  });
+  Array.prototype.forEach.call(ul.querySelectorAll('[data-send]'),function(b){
+    b.addEventListener('click',function(){
+      var id=parseInt(b.dataset.send,10),p=byId(id);delArm=null;sendOnLoan(id);
+      setMsg(p?p.name+' 선수를 임대 보냈어요.':'');renderRoster();
+    });
+  });
+  Array.prototype.forEach.call(ul.querySelectorAll('[data-del]'),function(b){
+    b.addEventListener('click',function(){
+      var id=parseInt(b.dataset.del,10);
+      if(delArm!==id){delArm=id;delChoice=null;permArm=null;renderRoster();return;}
+      removePlayer(id);
+      sanitizeLineup();delArm=null;save();setMsg('');renderRoster();
+    });
+  });
+}
+document.addEventListener('click',function(e){
+  if((delArm!==null||permArm!==null)&&!(e.target.closest&&e.target.closest('[data-del],[data-cancel],[data-pick],[data-send],[data-sellback],[data-perm],[data-permcancel]'))){delArm=null;permArm=null;renderRoster();}
+});
+$('search').addEventListener('input',function(){delArm=null;permArm=null;renderRoster();});
+bindU22('addU22','addBirthRow','addBirth');
+$('addBtn').addEventListener('click',addPlayer);
+$('addName').addEventListener('keydown',function(e){if(e.key==='Enter')addPlayer();});
+function addPlayer(){
+  if(rosterLocked())return;
+  var pos=$('addPos').value,name=$('addName').value.trim().replace(/\s+/g,' '),fo=$('addForeign').checked,ln=$('addLoan').checked,bd=readBirth('addU22','addBirth');
+  if(!name){setMsg('이름을 입력해 주세요.',true);return;}
+  if(!bd.ok){setMsg(bd.err,true);return;}
+  var dup=state.roster.some(function(p){return p.pos===pos&&norm(p.name)===norm(name);});
+  if(dup){setMsg('이미 '+pos+'에 같은 이름의 선수가 있어요.',true);return;}
+  var gone=goneMsg(pos,name);if(gone){setMsg(gone,true);return;}
+  state.roster.push({id:state.nextId++,pos:pos,name:name,foreign:fo,loan:ln,birth:bd.v});
+  save();
+  $('addName').value='';$('addForeign').checked=false;$('addLoan').checked=false;resetU22('addU22','addBirthRow','addBirth');
+  posFilter=pos;$('search').value='';delArm=null;
+  setMsg(name+' 선수를 '+pos+'에 추가했어요.');
+  renderRoster();
+}
+/* ---------- 내보내기 / 불러오기 ---------- */
+var impText=null;
+function dataMsg(t,err){var m=$('dataMsg');m.textContent=t||'';m.className=err?'err':'';}
+function impReset(){impText=null;$('impAsk').style.display='none';$('impFile').value='';}
+$('expBtn').addEventListener('click',function(){
+  try{
+    save();
+    var d=new Date(),pad=function(n){return (n<10?'0':'')+n;};
+    var name='bluewings-transfer-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
+    var blob=new Blob([JSON.stringify({app:'bluewings-transfer-note',version:1,exportedAt:d.toISOString(),state:state})],{type:'application/json'});
+    var u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(u);},1500);
+    impReset();dataMsg('내보냈어요: '+name);
+  }catch(e){dataMsg('내보내지 못했어요.',true);}
+});
+$('impBtn').addEventListener('click',function(){impReset();dataMsg('');$('impFile').click();});
+$('impFile').addEventListener('change',function(){
+  var f=this.files&&this.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    try{
+      var o=JSON.parse(String(r.result)),st=(o&&o.state)||o;
+      if(!st||!Array.isArray(st.roster)||!st.lineup||!Array.isArray(st.lineup.starters)||!Array.isArray(st.lineup.bench))throw 0;
+      impText=JSON.stringify(st);
+      dataMsg('"'+f.name+'" 파일을 불러올까요? 지금 저장된 내용은 모두 덮어써져요.');
+      $('impAsk').style.display='';
+    }catch(e){impReset();dataMsg('올바른 내보내기 파일이 아니에요.',true);}
+  };
+  r.onerror=function(){impReset();dataMsg('파일을 읽지 못했어요.',true);};
+  r.readAsText(f);
+});
+$('impCancel').addEventListener('click',function(){impReset();dataMsg('');});
+$('impGo').addEventListener('click',function(){
+  if(!impText)return;
+  try{localStorage.setItem(DKEY,impText);location.reload();}
+  catch(e){dataMsg('불러오지 못했어요. 브라우저 저장 공간을 확인해 주세요.',true);}
+});
+
+/* ---------- 이적시장 단계 ---------- */
+var ioData=null,inArm=null,inPerm=null,sellArm=null,outArm=null,endArm=false,revArm=false,setArm=false,viewIdx=state.cur;
+function mkLabel(i){return (27+Math.floor(i/2))+' '+(i%2?'여름':'겨울')+' 이적시장';}
+function curPhase(){return state.phases[state.cur];}
+function phName(p){return p.t==='W'?mkLabel(p.i):'시즌 중';}
+function phSub(p){return p.t==='W'?'':mkLabel(p.i).replace(' 이적시장','')+' ~ '+mkLabel(p.i+1).replace(' 이적시장','')+' 이적시장 사이';}
+function rosterLocked(){var p=curPhase();return !(p.t==='W'&&state.cur===state.top);}
+function disarmAll(){delChoice=null;inArm=null;inPerm=null;sellArm=null;outArm=null;endArm=false;revArm=false;setArm=false;}
+function updatePhaseBanner(){
+  var p=curPhase(),back=state.cur!==state.top;
+  $('phName').textContent=phName(p);
+  var tag=back?'이전 기록':(p.t==='W'?'진행 중':'');
+  $('phTag').textContent=tag;$('phTag').style.display=tag?'':'none';
+  $('phTag').className='phtag'+(back?' warn':'');
+  var note='';
+  if(p.t==='S')note='시즌 중에는 선수 등록/삭제를 할 수 없어요.';
+  else if(back)note='이전 이적시장 기록이라 선수 등록/삭제는 IN & OUT 탭에서만 할 수 있어요.';
+  $('phNote').textContent=note;$('phNote').style.display=note?'':'none';
+  $('addBox').style.display=rosterLocked()?'none':'';
+}
+function switchTo(k){
+  save();
+  state.cur=k;
+  state.roster=cl(state.phases[k].roster);state.away=cl(state.phases[k].away||[]);state.lineup=cl(state.phases[k].lineup);
+  sanitizeLineup();luMsg='';
+  backSel=null;swapSel=null;swapMode=false;
+  benchOpen=state.lineup.bench.some(function(x){return x!=null;});
+  disarmAll();delArm=null;permArm=null;save();
+}
+
+/* ---------- IN & OUT ---------- */
+function posOrd(a,b){return (POS.indexOf(a.pos)-POS.indexOf(b.pos))||a.name.localeCompare(b.name,'ko');}
+function renderInout(){
+  if(viewIdx<0||viewIdx>state.top)viewIdx=state.cur;
+  var vp=state.phases[viewIdx],isCur=viewIdx===state.cur,isTop=state.cur===state.top,isW=vp.t==='W';
+  var roster=isCur?state.roster:vp.roster,canEdit=isCur&&isW;
+  $('mkName').textContent=phName(vp);
+  $('mkSub').textContent=phSub(vp);$('mkSub').style.display=phSub(vp)?'':'none';
+  $('mkPrev').disabled=viewIdx<=0;$('mkNext').disabled=viewIdx>=state.top;
+  var tag,warn=false;
+  if(!isCur){tag='기록 보기 · 수정 불가';warn=true;}
+  else if(!isTop){tag=isW?'돌아가 있는 시점 · 여기서 고치면 이후 기록에도 반영':'돌아가 있는 시점';warn=true;}
+  else tag='현재 진행 중';
+  $('mkTag').textContent=tag;$('mkTag').className='mk-tag'+(warn?' warn':'');
+
+  var have={},baseIds={},base=isW?vp.base:[];
+  roster.forEach(function(p){have[p.id]=1;});
+  base.forEach(function(p){baseIds[p.id]=1;});
+  var outs=base.filter(function(p){return !have[p.id];}).map(function(p){return {id:p.id,pos:p.pos,name:p.name,foreign:!!p.foreign,loan:!!p.loan,loanOut:!!p.loanOut,sold:!!p.sold,saleAdded:!!p.saleAdded,quiet:!!p.quiet,birth:p.birth};});
+  var ins=roster.filter(function(p){return !baseIds[p.id]||p.permAt===vp.i;});
+  outs.sort(posOrd);ins.sort(posOrd);
+  ioData={ins:ins,outs:outs,phase:vp};
+  $('outCnt').textContent=outs.length+'명';$('inCnt').textContent=ins.length+'명';
+  $('inCard').style.display=isW?'':'none';$('outCard').style.display=isW?'':'none';
+  $('seasonCard').style.display=isW?'none':'';
+  $('ioImg').style.display=isW?'':'none';$('ioImgMsg').textContent='';
+  $('revCard').style.display=(canEdit&&!isTop)?'':'none';
+
+  function li(p,btn,mark){
+    return '<li><span class="pos '+p.pos+'">'+p.pos+'</span><span class="nm">'+esc(p.name)+(mark||'')+badges(p,phYear(vp))+(p.foreign?'<span class="forg">Foreign</span>':'')+'</span><span style="display:flex;gap:6px">'+btn+'</span></li>';
+  }
+  var ol=$('outList'),il=$('inList');
+  ol.innerHTML=outs.length?outs.map(function(p){
+    var armed=outArm===p.id;
+    if(p.sold)return li(p,canEdit?'<button class="btn sm ghost" data-unsell="'+p.id+'">이적 취소</button>':'',p.saleAdded&&!p.quiet?'<span class="permt">타팀 완전이적</span>':'');
+    var mark=p.loan?'<span class="permt">원소속팀 복귀</span>':(p.loanOut?'<span class="loan">임대 보냄</span>':'');
+    var q=p.loan?{pos:p.pos,name:p.name,foreign:p.foreign,birth:p.birth}:p;
+    return li(q,canEdit?'<button class="btn sm'+(armed?' warn':'')+'" data-restore="'+p.id+'">'+(armed?'정말 삭제 취소':'삭제 취소')+'</button>'+(armed?'<button class="btn sm ghost" data-outcancel="1">닫기</button>':''):'',mark);
+  }).join(''):'<li class="empty">삭제한 선수가 없어요</li>';
+  il.innerHTML=ins.length?ins.map(function(p){
+    var armed=inArm===p.id;
+    var mark=p.permAt===vp.i?'<span class="permt">완전영입</span>':'';
+    var tag=(p.back===vp.i?'<span class="permt">임대 복귀</span>':'')+mark;
+    return li(p,canEdit?(armed?'':(mark?unpermBtns:permBtns)(p,inPerm===p.id))+(inPerm===p.id?'':delBtns(p.id,armed,'data-indel','data-incancel')):'',tag);
+  }).join(''):'<li class="empty">추가한 선수가 없어요</li>';
+
+  if(canEdit&&!isTop){
+    var sq=roster.filter(function(p){return baseIds[p.id];}).sort(posOrd);
+    var picked=$('rvSel').value;
+    $('rvSel').innerHTML=sq.length?sq.map(function(p){return '<option value="'+p.id+'">'+p.pos+' '+esc(p.name)+(p.loan?' (임대)':'')+(p.foreign?' (Foreign)':'')+'</option>';}).join(''):'<option value="">삭제할 선수가 없어요</option>';
+    if(sq.some(function(p){return String(p.id)===picked;}))$('rvSel').value=picked;
+    var kind=revArm?delKind(parseInt($('rvSel').value,10)):'';
+    var own=kind==='own';
+    $('rvDel').textContent=!revArm?'OUT으로 보내기':(own&&delChoice==='sell'?'정말 완전이적':DEL_LABEL[kind]);
+    $('rvDel').style.display=(own&&delChoice==='send')?'none':'';
+    $('rvSend').style.display=(own&&delChoice!=='sell')?'':'none';
+    $('rvSend').textContent=delChoice==='send'?'정말 임대 보냄':'임대 보냄';
+    $('rvDel').className='btn sm '+(revArm?'warn':'ghost');
+    $('rvDelCancel').style.display=revArm?'':'none';
+  }
+
+  var away=((isCur?state.away:vp.away)||[]).slice().sort(posOrd),al=$('awayList');
+  $('awayCard').style.display=isW?'':'none';
+  $('awayCnt').textContent=away.length+'명';
+  al.innerHTML=away.length?away.map(function(p){
+    var armed=sellArm===p.id;
+    return li(p,canEdit?(armed?'':'<button class="btn sm" data-back="'+p.id+'">수원 복귀</button>')+'<button class="btn sm '+(armed?'warn':'ghost')+'" data-sell="'+p.id+'">'+(armed?'정말 완전이적':'타팀 완전이적')+'</button>'+(armed?'<button class="btn sm ghost" data-sellcancel="1">취소</button>':''):'');
+  }).join(''):'<li class="empty">임대 보낸 선수가 없어요</li>';
+  function find(list,id){for(var i=0;i<list.length;i++){if(list[i].id===id)return list[i];}return null;}
+  function on(box,sel,fn){Array.prototype.forEach.call(box.querySelectorAll(sel),function(b){b.addEventListener('click',function(){fn(b);});});}
+  on(al,'[data-back]',function(b){
+    var id=parseInt(b.dataset.back,10),a=find(state.away,id);if(!a||byId(id))return;
+    var d=find(vp.base,id),p=plain(a);
+    /* 같은 이적시장에 보냈다가 부르면 원래대로, 이후 이적시장이면 IN에 '임대 복귀' */
+    if(d)d.loanOut=false;else p.back=vp.i;
+    dropAway(id);state.roster.push(p);disarmAll();save();renderInout();
+  });
+  on(al,'[data-sell]',function(b){
+    var id=parseInt(b.dataset.sell,10);
+    if(sellArm!==id){disarmAll();sellArm=id;renderInout();return;}
+    var a=find(state.away,id);if(!a)return;
+    var d=find(vp.base,id);
+    if(!d){d=plain(a);d.saleAdded=true;vp.base.push(d);}
+    d.loanOut=false;d.sold=true;dropAway(id);disarmAll();save();renderInout();
+  });
+  on(al,'[data-sellcancel]',function(){sellArm=null;renderInout();});
+  on(ol,'[data-unsell]',function(b){
+    var id=parseInt(b.dataset.unsell,10),d=find(vp.base,id);if(!d)return;
+    d.sold=false;dropAway(id);state.away.push(plain(d));
+    if(d.saleAdded)vp.base=vp.base.filter(function(p){return p.id!==id;});else d.loanOut=true;
+    disarmAll();save();renderInout();
+  });
+
+  var live=isCur&&isTop;
+  $('mkEnd').style.display=(live&&isW)?'':'none';
+  $('mkEnd').textContent=endArm?'정말 '+mkLabel(vp.i)+' 종료':'이적시장 종료';
+  $('mkEnd').className='btn fullbtn'+(endArm?' warn':'');
+  $('mkCancel').style.display=(live&&isW&&endArm)?'':'none';
+  $('mkStart').style.display=(live&&!isW)?'':'none';
+  if(live&&!isW)$('mkStart').textContent=mkLabel(vp.i+1)+' 시작';
+  $('mkGo').style.display=(!isCur&&viewIdx!==state.top)?'':'none';
+  $('mkTop').style.display=isTop?'none':'';
+  $('mkTop').textContent='최신 상태로 돌아오기 ('+phName(state.phases[state.top])+')';
+
+  var showSet=isCur&&!isTop,later=state.top-state.cur;
+  $('mkSet').style.display=showSet?'':'none';
+  $('mkSet').textContent=setArm?'정말 변경 (이후 기록 '+later+'개 삭제)':'이 시점을 현재 시점으로 변경하기';
+  $('mkSet').className='btn fullbtn'+(setArm?' warn':' ghost');
+  $('mkSetCancel').style.display=(showSet&&setArm)?'':'none';
+  Array.prototype.forEach.call(ol.querySelectorAll('[data-restore]'),function(b){
+    b.addEventListener('click',function(){
+      var id=parseInt(b.dataset.restore,10);
+      if(outArm!==id){disarmAll();outArm=id;renderInout();return;}
+      outArm=null;
+      var d=null;vp.base.forEach(function(p){if(p.id===id)d=p;});
+      if(!d||byId(id)){renderInout();return;}
+      d.loanOut=false;dropAway(id);
+      state.roster.push({id:id,pos:d.pos,name:d.name,foreign:!!d.foreign,loan:!!d.loan,permAt:d.permAt,birth:d.birth==null?null:d.birth});
+      save();renderInout();
+    });
+  });
+  Array.prototype.forEach.call(ol.querySelectorAll('[data-outcancel]'),function(b){
+    b.addEventListener('click',function(){outArm=null;renderInout();});
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-incancel]'),function(b){
+    b.addEventListener('click',function(){inArm=null;renderInout();});
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-permcancel]'),function(b){
+    b.addEventListener('click',function(){inPerm=null;renderInout();});
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-perm]'),function(b){
+    b.addEventListener('click',function(){
+      var id=parseInt(b.dataset.perm,10);
+      if(inPerm!==id){disarmAll();inPerm=id;renderInout();return;}
+      inPerm=null;makePermanent(id);renderInout();
+    });
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-unperm]'),function(b){
+    b.addEventListener('click',function(){
+      var id=parseInt(b.dataset.unperm,10);
+      if(inPerm!==id){disarmAll();inPerm=id;renderInout();return;}
+      inPerm=null;undoPermanent(id);renderInout();
+    });
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-pick]'),function(b){
+    b.addEventListener('click',function(){delChoice=b.dataset.pick;renderInout();});
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-sellback]'),function(b){
+    b.addEventListener('click',function(){inArm=null;sellReturned(parseInt(b.dataset.sellback,10));renderInout();});
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-send]'),function(b){
+    b.addEventListener('click',function(){inArm=null;sendOnLoan(parseInt(b.dataset.send,10));renderInout();});
+  });
+  Array.prototype.forEach.call(il.querySelectorAll('[data-indel]'),function(b){
+    b.addEventListener('click',function(){
+      var id=parseInt(b.dataset.indel,10);
+      if(inArm!==id){disarmAll();inArm=id;renderInout();return;}
+      removePlayer(id);
+      sanitizeLineup();inArm=null;save();renderInout();
+    });
+  });
+}
+$('mkPrev').addEventListener('click',function(){if(viewIdx>0){viewIdx--;disarmAll();renderInout();}});
+$('mkNext').addEventListener('click',function(){if(viewIdx<state.top){viewIdx++;disarmAll();renderInout();}});
+$('mkGo').addEventListener('click',function(){switchTo(viewIdx);renderInout();});
+$('mkTop').addEventListener('click',function(){switchTo(state.top);viewIdx=state.top;renderInout();});
+$('mkSet').addEventListener('click',function(){
+  if(state.cur===state.top)return;
+  if(!setArm){disarmAll();setArm=true;renderInout();return;}
+  state.phases.length=state.cur+1;state.top=state.cur;viewIdx=state.cur;
+  disarmAll();save();renderInout();
+});
+$('mkSetCancel').addEventListener('click',function(){setArm=false;renderInout();});
+$('mkEnd').addEventListener('click',function(){
+  if(!endArm){disarmAll();endArm=true;renderInout();return;}
+  var p=state.phases[state.top];
+  save();
+  state.phases.push({t:'S',i:p.i,roster:cl(state.roster),away:cl(state.away),lineup:cl(state.lineup)});
+  state.top=state.phases.length-1;state.cur=state.top;viewIdx=state.top;luMsg='';
+  disarmAll();save();renderInout();
+});
+$('mkCancel').addEventListener('click',function(){endArm=false;renderInout();});
+$('mkStart').addEventListener('click',function(){
+  var p=state.phases[state.top];
+  save();
+  state.phases.push({t:'W',i:p.i+1,base:cl(state.roster),roster:cl(state.roster),away:cl(state.away),lineup:cl(state.lineup)});
+  state.top=state.phases.length-1;state.cur=state.top;viewIdx=state.top;
+  var dr=normalizeBench();
+  luMsg=dr.length?'U22 기준이 바뀌어 K리그 규정(U22가 아닌 선수 최대 18명)에 맞추느라 벤치에서 빠진 선수: '+dr.map(function(id){var q=byId(id);return q?q.name:'';}).join(', '):'';
+  disarmAll();save();renderInout();
+});
+/* 이전 기록으로 돌아간 상태에서 IN & OUT 탭 안에서 추가/삭제 */
+function rvMsg(t){$('rvMsg').textContent=t||'';}
+$('rvAdd').addEventListener('click',function(){
+  var pos=$('rvPos').value,name=$('rvName').value.trim().replace(/\s+/g,' '),fo=$('rvForeign').checked,ln=$('rvLoan').checked,bd=readBirth('rvU22','rvBirth');
+  if(!name){rvMsg('이름을 입력해 주세요.');return;}
+  if(!bd.ok){rvMsg(bd.err);return;}
+  if(state.roster.some(function(p){return p.pos===pos&&norm(p.name)===norm(name);})){rvMsg('이미 '+pos+'에 같은 이름의 선수가 있어요.');return;}
+  if(goneMsg(pos,name)){rvMsg(goneMsg(pos,name));return;}
+  state.roster.push({id:state.nextId++,pos:pos,name:name,foreign:fo,loan:ln,birth:bd.v});
+  save();$('rvName').value='';$('rvForeign').checked=false;$('rvLoan').checked=false;resetU22('rvU22','rvBirthRow','rvBirth');rvMsg('');renderInout();
+});
+bindU22('rvU22','rvBirthRow','rvBirth');
+$('rvName').addEventListener('keydown',function(e){if(e.key==='Enter')$('rvAdd').click();});
+$('rvSel').addEventListener('change',function(){revArm=false;renderInout();});
+$('rvSend').addEventListener('click',function(){
+  var id=parseInt($('rvSel').value,10);if(isNaN(id))return;
+  if(delChoice!=='send'){delChoice='send';renderInout();return;}
+  revArm=false;delChoice=null;sendOnLoan(id);renderInout();
+});
+$('rvDelCancel').addEventListener('click',function(){revArm=false;renderInout();});
+$('rvDel').addEventListener('click',function(){
+  var id=parseInt($('rvSel').value,10);
+  if(isNaN(id))return;
+  if(!revArm){disarmAll();revArm=true;renderInout();return;}
+  if(delKind(id)==='own'&&delChoice!=='sell'){delChoice='sell';renderInout();return;}
+  removePlayer(id);
+  sanitizeLineup();revArm=false;save();renderInout();
+});
+
+/* ---------- 라인업 ---------- */
+function placedIds(){return state.lineup.starters.concat(state.lineup.bench).filter(function(x){return x!=null;});}
+function foreignCount(exceptId){
+  return placedIds().filter(function(id){var p=byId(id);return p&&p.foreign&&id!==exceptId;}).length;
+}
+function tagHtml(p){return '<span class="p" style="background:'+PCOL[p.pos]+'">'+p.pos+'</span>';}
+
+var backSel=null,swapMode=false,swapSel=null,luMsg='';
+var benchOpen=state.lineup.bench.some(function(x){return x!=null;});
+function bnSize(n){n=n.length;return n<=2?13:n===3?12:n===4?10:n===5?9:8;}
+function selCls(t,i){return swapSel&&swapSel.type===t&&swapSel.idx===i?' sel':'';}
+function arrOf(t){return t==='S'?state.lineup.starters:state.lineup.bench;}
+function isDbl(){return state.lineup.mode==='double';}
+/* 경기엔트리와 더블스쿼드는 각자 포메이션을 가짐 */
+function fmCur(L){return L.mode==='double'?L.dform:L.formation;}
+function onSlot(t,i){
+  if(!swapMode){openPicker(t,i);return;}
+  if(!swapSel){swapSel={type:t,idx:i};renderLineup();return;}
+  if(swapSel.type===t&&swapSel.idx===i){swapSel=null;renderLineup();return;}
+  if(t==='D'){var D=state.lineup.dbl,y=D[swapSel.idx];D[swapSel.idx]=D[i];D[i]=y;swapSel=null;setAnchor();save();renderLineup();return;}
+  var A=arrOf(swapSel.type),B=arrOf(t),x=A[swapSel.idx];
+  A[swapSel.idx]=B[i];B[i]=x;
+  swapSel=null;setAnchor();save();renderLineup();
+}
+function renderLineup(){
+  var L=state.lineup,dbl=isDbl();
+  if(!dbl)normalizeBench();
+  var defs=FORMS[fmCur(L)];
+  Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(b){b.classList.toggle('on',b.dataset.m===L.mode);});
+  if(!backSel)backSel=String(fmCur(L)).charAt(0);
+  Array.prototype.forEach.call(document.querySelectorAll('.fm .seg'),function(b){b.classList.toggle('on',b.dataset.b===backSel);});
+  var fl=$('fl');
+  fl.innerHTML=BACKS[backSel].map(function(k){return '<button class="fb'+(k===fmCur(L)?' on':'')+'" data-f="'+k+'">'+fname(k)+'</button>';}).join('');
+  Array.prototype.forEach.call(fl.querySelectorAll('.fb'),function(b){b.addEventListener('click',function(){switchFormation(b.dataset.f);});});
+  if(swapMode||!dbl){$('fmCur').textContent=swapMode?(swapSel?'바꿀 두 번째 자리를 눌러 주세요. 같은 자리를 다시 누르면 선택이 취소돼요.':(dbl?'바꿀 자리를 두 곳 차례로 눌러 주세요. 자리에 있는 선수 전체가 함께 바뀌어요.':'바꿀 자리를 두 곳 차례로 눌러 주세요. 선발, 벤치, 빈 자리 모두 가능해요.')):('현재 포메이션: '+fname(L.formation));}
+  else $('fmCur').innerHTML='현재 포메이션: '+esc(fname(fmCur(L)))+'<br>자리당 최대 4명, 맨 위 선수가 주전, 주전 외국인 5명까지<br><span class="lgd"><i class="fd u"></i>U22</span> <span class="lgd"><i class="fd"></i>외국인</span>';
+  $('swapBtn').className='btn sm'+(swapMode?'':' ghost');
+  $('swapBtn').textContent=swapMode?'자리 바꾸기 ON':'자리 바꾸기';
+
+  var pitch=$('pitch');
+  Array.prototype.forEach.call(pitch.querySelectorAll('.slot'),function(n){pitch.removeChild(n);});
+  if(dbl){
+    defs.forEach(function(d,i){
+      var ps=L.dbl[i].map(byId).filter(Boolean),p=ps[0];
+      var b=document.createElement('button');
+      b.className='slot dbl'+(p?' filled':'')+selCls('D',i);
+      b.style.left=d.x+'%';b.style.top=d.y+'%';
+      b.innerHTML=p
+        ? ps.map(function(q,k){return '<span class="'+(k?'n2':'n')+'">'+esc(q.name)+(q.foreign?'<i class="fd"></i>':'')+(isU22(q,curYear())?'<i class="fd u"></i>':'')+'</span>';}).join('')
+        : '<span style="font-size:18px">+</span>';
+      b.addEventListener('click',function(){onSlot('D',i);});
+      pitch.appendChild(b);
+    });
+  }else defs.forEach(function(d,i){
+    var id=L.starters[i],p=id!=null?byId(id):null;
+    var b=document.createElement('button');
+    b.className='slot'+(p?' filled'+(p.foreign?' f':''):'')+selCls('S',i);
+    b.style.left=d.x+'%';b.style.top=d.y+'%';
+    b.innerHTML=p
+      ? '<span class="lb">'+d.l+(isU22(p,curYear())?'·U22':'')+'</span><span class="n'+(p.name.length>4?' sm':'')+'">'+esc(p.name)+'</span>'+(p.foreign?FG:FGH)
+      : '<span class="lb">'+d.l+'</span><span style="font-size:18px">+</span>';
+    b.addEventListener('click',function(){onSlot('S',i);});
+    pitch.appendChild(b);
+  });
+
+  var bench=$('bench');bench.innerHTML='';
+  var brows=[document.createElement('div'),document.createElement('div')];
+  brows.forEach(function(r){r.className='brow';bench.appendChild(r);});
+  var cap=benchCap(),yr=curYear();
+  L.bench.slice(0,cap).forEach(function(id,i){
+    var p=id!=null?byId(id):null;
+    var b=document.createElement('button');
+    b.className='bslot'+(p?' filled'+(p.foreign?' f':''):'')+selCls('B',i);
+    b.innerHTML=p
+      ? '<span class="lb">벤치 '+(i+1)+(isU22(p,yr)?'·U22':'')+'</span>'+tagHtml(p)+'<span style="font-size:'+bnSize(p.name)+'px">'+esc(p.name)+'</span>'+(p.foreign?FG:FGH)
+      : '<span class="lb">벤치 '+(i+1)+'</span><span style="font-size:18px">+</span>';
+    b.addEventListener('click',function(){onSlot('B',i);});
+    brows[i<5?0:1].appendChild(b);
+  });
+
+  var s=dbl?L.dbl.filter(function(a){return a.length;}).length:L.starters.filter(function(x){return x!=null;}).length;
+  var bn=L.bench.filter(function(x){return x!=null;}).length;
+  var f=dbl?dblForeignOf(L.dbl):foreignCount(-1);
+  $('stS').innerHTML='선발<b>'+s+'/11</b>';$('stS').className='stat'+(s===11?' ok':'');
+  var u=dbl?dblU22():u22Count();
+  if(dbl){var tot=dblAllIds().length;$('stB').innerHTML='전체<b>'+tot+'/'+(11*DBL_MAX)+'</b>';$('stB').className='stat';}
+  else{$('stB').innerHTML='벤치<b>'+bn+'/'+cap+'</b>';$('stB').className='stat'+(bn===cap?' ok':'');}
+  $('stU').innerHTML='U22<b>'+Math.min(u,2)+'/2</b>';$('stU').className='stat'+(u>=2?' ok':'');
+  $('benchT').textContent='벤치 ('+cap+'명)';$('luMsg').textContent=(dbl&&luDmsg)?luDmsg:luMsg;
+  $('benchBar').style.display=(dbl||benchOpen)?'none':'';
+  $('benchCard').style.display=(!dbl&&benchOpen)?'':'none';
+  $('bbCnt').textContent=bn+'/'+cap;
+  $('benchOpen').textContent=bn?'벤치명단 열기':'벤치명단 추가하기';
+  $('stF').innerHTML='외국인<b>'+f+'/5</b>';$('stF').className='stat'+(f>=5?' full':'');
+}
+
+Array.prototype.forEach.call(document.querySelectorAll('.fm .seg'),function(b){
+  b.addEventListener('click',function(){backSel=b.dataset.b;renderLineup();});
+});
+var LINE={GK:-1,DF:0,MF:1,FW:2};
+function hungarian(cost,n,m){
+  var INF=1e9,u=new Array(n+1).fill(0),v=new Array(m+1).fill(0),p=new Array(m+1).fill(0),way=new Array(m+1).fill(0);
+  for(var i=1;i<=n;i++){
+    p[0]=i;var j0=0,minv=new Array(m+1).fill(INF),used=new Array(m+1).fill(false);
+    do{
+      used[j0]=true;var i0=p[j0],delta=INF,j1=0;
+      for(var j=1;j<=m;j++){
+        if(!used[j]){
+          var cur=cost[i0-1][j-1]-u[i0]-v[j];
+          if(cur<minv[j]){minv[j]=cur;way[j]=j0;}
+          if(minv[j]<delta){delta=minv[j];j1=j;}
+        }
+      }
+      for(var k=0;k<=m;k++){if(used[k]){u[p[k]]+=delta;v[k]-=delta;}else{minv[k]-=delta;}}
+      j0=j1;
+    }while(p[j0]!==0);
+    do{var jj=way[j0];p[j0]=p[jj];j0=jj;}while(j0);
+  }
+  var res=new Array(n);
+  for(var c=1;c<=m;c++){if(p[c])res[p[c]-1]=c-1;}
+  return res;
+}
+function sideOf(x){return x<=20?'L':(x>=80?'R':'C');}
+/* 직접 입력한 배치(기준)에서 가장 가까운 자리로 옮김. items: 11칸, 비어 있으면 null/빈 배열 */
+function mapSlots(af,items,f,posOf){
+  var prev=FORMS[af],nd=FORMS[f];
+  var loose=(f==='352'||f==='3412'||af==='352'||af==='3412');
+  var rows=[],its=[];
+  items.forEach(function(it,i){if(it!=null&&!(Array.isArray(it)&&!it.length)){rows.push(prev[i]);its.push(it);}});
+  var cost=rows.map(function(o,r){
+    var np=posOf(its[r])||o.g;
+    return nd.map(function(s){
+      var c=3*Math.abs(o.x-s.x)+Math.abs(o.y-s.y);
+      if(s.y>o.y)c+=4*(s.y-o.y);
+      if(o.g!==s.g){
+        if(o.g==='GK'||s.g==='GK')c+=1000;
+        else c+=150*Math.abs(LINE[o.g]-LINE[s.g]);
+      }
+      if(np!=='GK'&&s.g!=='GK')c+=130*Math.abs(LINE[np]-LINE[s.g]);
+      if(!loose){
+        var so=sideOf(o.x),ss=sideOf(s.x);
+        if(so!==ss)c+=(so==='C'||ss==='C')?400:900;
+      }
+      c+=0.0001*(50-o.x)*s.y;
+      if(o.x===50)c+=0.0001*(20-o.y)*(s.x-50);
+      return c;
+    });
+  });
+  var ns=new Array(11).fill(null);
+  if(rows.length){hungarian(cost,rows.length,nd.length).forEach(function(slot,r){ns[slot]=its[r];});}
+  return ns;
+}
+function switchFormation(f){
+  var L=state.lineup;
+  if(f===fmCur(L))return;
+  if(L.mode==='double'){
+    var DA=L.danchor||{formation:L.dform,dbl:L.dbl.map(function(a){return a.slice();})};
+    L.dbl=DA.formation===f?DA.dbl.map(function(a){return a.slice();}):mapSlots(DA.formation,DA.dbl,f,function(a){var p=byId(a[0]);return p?p.pos:null;}).map(function(a){return a||[];});
+    L.dform=f;
+  }else{
+    var A=L.anchor||{formation:L.formation,starters:L.starters.slice()};
+    L.starters=A.formation===f?A.starters.slice():mapSlots(A.formation,A.starters,f,function(id){var p=byId(id);return p?p.pos:null;});
+    L.formation=f;
+  }
+  swapSel=null;backSel=String(f).charAt(0);save();renderLineup();
+}
+Array.prototype.forEach.call(document.querySelectorAll('.modes button'),function(b){
+  b.addEventListener('click',function(){
+    if(state.lineup.mode===b.dataset.m)return;
+    state.lineup.mode=b.dataset.m;swapSel=null;backSel=null;luMsg='';clearDisarm();save();renderLineup();
+  });
+});
+$('benchOpen').addEventListener('click',function(){benchOpen=true;renderLineup();});
+$('benchClose').addEventListener('click',function(){benchOpen=false;if(swapSel&&swapSel.type==='B')swapSel=null;renderLineup();});
+$('swapBtn').addEventListener('click',function(){swapMode=!swapMode;swapSel=null;renderLineup();});
+var clearArm=false,clearTimer=null;
+function clearDisarm(){clearArm=false;clearTimeout(clearTimer);$('clearLineup').textContent='라인업 비우기';$('clearCancel').style.display='none';}
+$('clearCancel').addEventListener('click',clearDisarm);
+$('clearLineup').addEventListener('click',function(){
+  if(!clearArm){
+    clearArm=true;$('clearLineup').textContent='정말 비우기';$('clearCancel').style.display='';
+    clearTimer=setTimeout(clearDisarm,3000);return;
+  }
+  if(isDbl())state.lineup.dbl=new Array(11).fill(0).map(function(){return [];});
+  else{state.lineup.starters=new Array(11).fill(null);state.lineup.bench=new Array(9).fill(null);}
+  setAnchor();swapSel=null;luMsg='';
+  clearDisarm();save();renderLineup();
+});
+
+/* ---------- 선수 선택 시트 ---------- */
+var pk={type:'S',idx:0,filter:'ALL'};
+function slotLabel(){return (pk.type==='S'||pk.type==='D')?FORMS[fmCur(state.lineup)][pk.idx].l:'벤치 '+(pk.idx+1);}
+function currentId(){return (pk.type==='S'?state.lineup.starters:state.lineup.bench)[pk.idx];}
+function openPicker(type,idx){
+  pk.type=type;pk.idx=idx;
+  pk.filter=(type==='S'||type==='D')?FORMS[fmCur(state.lineup)][idx].g:'ALL';
+  $('pkSearch').value='';
+  $('pkTitle').textContent=slotLabel()+' 선수 선택';$('pkMsg').textContent='';
+  $('ov').classList.add('on');
+  renderPicker();
+}
+function closePicker(){$('ov').classList.remove('on');}
+function renderPicker(){
+  var chips=$('pkChips');
+  chips.innerHTML=['ALL'].concat(POS).map(function(p){
+    return '<button data-p="'+p+'" class="'+(pk.filter===p?'on':'')+'">'+(p==='ALL'?'전체':p)+'</button>';
+  }).join('');
+  Array.prototype.forEach.call(chips.querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){pk.filter=b.dataset.p;renderPicker();});
+  });
+  if(pk.type==='D'){renderPickerD();return;}
+  var cur=currentId();
+  $('pkClear').style.display=cur!=null?'':'none';
+  var q=norm($('pkSearch').value);
+  var placed=placedIds();
+  var fOther=foreignCount(cur);
+  var list=state.roster.filter(function(p){
+    if(pk.filter!=='ALL'&&p.pos!==pk.filter)return false;
+    if(q&&norm(p.name).indexOf(q)<0)return false;
+    return true;
+  }).sort(posOrd);
+  var box=$('pkList');
+  var curP=cur!=null?byId(cur):null;
+  var relHtml=curP?'<button class="pk rel" data-rel="1"><span class="pos" style="background:#d3202f">해제</span><span>'+esc(curP.name)+' 선수 빼기</span></button>':'';
+  function bindRel(){var r=box.querySelector('[data-rel]');if(r)r.addEventListener('click',function(){assign(null);});}
+  if(!list.length){box.innerHTML=relHtml+'<div class="empty">해당하는 선수가 없어요</div>';bindRel();return;}
+  box.innerHTML=relHtml+list.map(function(p){
+    var isCur=p.id===cur,why='',dis=false;
+    if(isCur){why='현재 선택';}
+    else if(placed.indexOf(p.id)>=0){why='이미 배치됨';dis=true;}
+    else if(p.foreign&&fOther>=5){why='외국인 5명 초과';dis=true;}
+    return '<button class="pk'+(isCur?' cur':'')+'" data-id="'+p.id+'"'+(dis?' disabled':'')+'>'+
+      '<span class="pos '+p.pos+'">'+p.pos+'</span><span>'+esc(p.name)+badges(p,curYear())+(p.foreign?'<span class="forg">Foreign</span>':'')+'</span>'+
+      (why?'<span class="why">'+why+'</span>':'')+'</button>';
+  }).join('');
+  bindRel();
+  Array.prototype.forEach.call(box.querySelectorAll('.pk[data-id]'),function(b){
+    b.addEventListener('click',function(){assign(parseInt(b.dataset.id,10));});
+  });
+}
+function renderPickerD(){
+  var L=state.lineup,slot=L.dbl[pk.idx],box=$('pkList'),q=norm($('pkSearch').value),y=curYear();
+  $('pkClear').style.display='none';
+  var starF=dblForeignOf(L.dbl);
+  var html='';
+  if(slot.length){
+    html+='<div class="dhd" style="display:flex;align-items:center;justify-content:space-between">현재 배치 (맨 위가 주전)'+(slot.length>1?'<button class="btn sm warn" data-rmall="1" style="padding:4px 10px;font-size:12px">전체 빼기</button>':'')+'</div>'+slot.map(function(id,k){
+      var p=byId(id);
+      return '<div class="dcur"><span class="pos '+p.pos+'">'+p.pos+'</span><span>'+esc(p.name)+(k===0?'<span class="stb">주전</span>':'')+(p.foreign?'<span class="forg">Foreign</span>':'')+'</span>'+
+        '<span style="margin-left:auto;display:flex;gap:6px">'+(k?'<button class="btn sm ghost" data-up="'+id+'">주전으로</button>':'')+'<button class="btn sm warn" data-rm="'+id+'">빼기</button></span></div>';
+    }).join('');
+  }
+  html+='<div class="dhd">선수 추가 ('+slot.length+'/'+DBL_MAX+')</div>';
+  var placed=dblAllIds();
+  var list=state.roster.filter(function(p){
+    if(pk.filter!=='ALL'&&p.pos!==pk.filter)return false;
+    if(q&&norm(p.name).indexOf(q)<0)return false;
+    return true;
+  }).sort(posOrd);
+  html+=list.length?list.map(function(p){
+    var why='',dis=false;
+    if(placed.indexOf(p.id)>=0){why=slot.indexOf(p.id)>=0?'이 자리':'이미 배치됨';dis=true;}
+    else if(slot.length>=DBL_MAX){why='최대 '+DBL_MAX+'명';dis=true;}
+    else if(!slot.length&&p.foreign&&starF>=5){why='주전 외국인 5명 초과';dis=true;}
+    return '<button class="pk" data-add="'+p.id+'"'+(dis?' disabled':'')+'><span class="pos '+p.pos+'">'+p.pos+'</span><span>'+esc(p.name)+badges(p,y)+(p.foreign?'<span class="forg">Foreign</span>':'')+'</span>'+(why?'<span class="why">'+why+'</span>':'')+'</button>';
+  }).join(''):'<div class="empty">해당하는 선수가 없어요</div>';
+  box.innerHTML=html;
+  Array.prototype.forEach.call(box.querySelectorAll('[data-add]'),function(b){b.addEventListener('click',function(){dblEdit('add',parseInt(b.dataset.add,10));});});
+  Array.prototype.forEach.call(box.querySelectorAll('[data-rmall]'),function(b){b.addEventListener('click',function(){dblEdit('rmall',0);});});
+  Array.prototype.forEach.call(box.querySelectorAll('[data-rm]'),function(b){b.addEventListener('click',function(){dblEdit('rm',parseInt(b.dataset.rm,10));});});
+  Array.prototype.forEach.call(box.querySelectorAll('[data-up]'),function(b){b.addEventListener('click',function(){dblEdit('up',parseInt(b.dataset.up,10));});});
+}
+/* 더블스쿼드 자리 편집. 주전(맨 위) 외국인이 5명을 넘으면 막음 */
+function dblEdit(op,id){
+  var L=state.lineup,slot=L.dbl[pk.idx].slice();
+  if(op==='add'){if(slot.length>=DBL_MAX||dblAllIds().indexOf(id)>=0)return;slot.push(id);}
+  else if(op==='rmall')slot=[];
+  else if(op==='rm')slot=slot.filter(function(x){return x!==id;});
+  else if(op==='up')slot=[id].concat(slot.filter(function(x){return x!==id;}));
+  var next=L.dbl.map(function(a,i){return i===pk.idx?slot:a;});
+  if(dblForeignOf(next)>5){$('pkMsg').textContent='주전(맨 위) 선수 중 외국인은 5명까지만 가능해요.';return;}
+  L.dbl[pk.idx]=slot;$('pkMsg').textContent='';luMsg='';luDmsg='';
+  setAnchor();save();renderLineup();
+  if(op==='add'&&slot.length>=DBL_MAX){closePicker();return;}
+  renderPicker();
+}
+function assign(id){
+  var L=state.lineup,arr=pk.type==='S'?L.starters:L.bench,y=curYear();
+  var np=id!=null?byId(id):null;
+  if(np&&!isU22(np,y)){
+    var others=placedIds().filter(function(x){
+      if(x===arr[pk.idx])return false;
+      var q=byId(x);return q&&!isU22(q,y);
+    }).length;
+    if(others>=NONU22_MAX){$('pkMsg').innerHTML='K리그 규정에 의해 U22 선수만 추가할 수 있습니다.<br>U22 선발+교체 2명: 교체명단 9명<br>U22 선발+교체 1명: 교체명단 8명<br>U22 선발+교체 0명: 교체명단 7명';return;}
+  }
+  arr[pk.idx]=id;luMsg='';
+  if(pk.type==='S')setAnchor();save();closePicker();renderLineup();
+}
+$('pkSearch').addEventListener('input',renderPicker);
+$('pkClose').addEventListener('click',closePicker);
+$('pkClear').addEventListener('click',function(){assign(null);});
+$('ov').addEventListener('click',function(e){if(e.target===$('ov'))closePicker();});
+document.addEventListener('keydown',function(e){
+  if(e.key!=='Escape')return;
+  closePicker();$('imgov').classList.remove('on');
+});
+
+/* ---------- 이미지 저장 ---------- */
+var COACH='이정효';
+function drawLineupImage(){
+  var L=state.lineup,defs=FORMS[fmCur(L)],DB=L.mode==='double';
+  var PW=1000,PH=810,M=40;
+  var HDR=DB?150:170,W=DB?PW+2*M:1600,H=HDR+30+PH+M,PX=M,PY=HDR+30,RX=1080,RW=480,TS=128;
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var g=c.getContext('2d');
+  var dk=document.documentElement.getAttribute('data-theme')==='dark';
+  var FONT='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  var PC=PCOL;
+  var GOLD='#c9a24a',BLUE='#0a3d91',GREEN='#2e8b4d';
+  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+  function fit(text,maxW,fs,wt){var s=fs;do{g.font=wt+' '+s+'px '+FONT;if(g.measureText(text).width<=maxW||s<=12)break;s-=2;}while(true);}
+  function pill(cx,cy,text,fs,bg,fg){
+    g.font='800 '+fs+'px '+FONT;var w=g.measureText(text).width+fs*1.1,h=fs*1.6;
+    rr(cx-w/2,cy-h/2,w,h,h/2);g.fillStyle=bg;g.fill();
+    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.fillText(text,cx,cy+1);
+  }
+  /* 평면 피치: 원근 없이 직사각형 */
+  function P(xp,yp){return [PX+xp/100*PW,PY+yp/100*PH];}
+
+  var s=DB?L.dbl.filter(function(a){return a.length;}).length:L.starters.filter(function(x){return x!=null;}).length;
+  var bn=DB?0:L.bench.filter(function(x){return x!=null;}).length;
+  var f=DB?dblForeignOf(L.dbl):foreignCount(-1),yr=curYear(),u=DB?dblU22():u22Count(),cap=benchCap();
+
+  g.fillStyle=dk?'#0f1524':'#f2f5fb';g.fillRect(0,0,W,H);
+
+  /* 헤더 (경기엔트리만): 제목만 */
+  if(!DB){
+    g.fillStyle=dk?'#0b1a3a':BLUE;g.fillRect(0,0,W,HDR);
+    g.textAlign='left';g.textBaseline='middle';g.fillStyle='#fff';
+    fit('SUWON SAMSUNG BLUEWINGS',W-2*PX,88,'800');g.fillText('SUWON SAMSUNG BLUEWINGS',PX,HDR/2+2);
+  }
+
+  /* 더블스쿼드 헤더 */
+  if(DB){
+    g.fillStyle=dk?'#0b1a3a':BLUE;g.fillRect(0,0,W,HDR);
+    g.textAlign='left';g.textBaseline='middle';g.fillStyle='#fff';g.strokeStyle='#fff';g.lineWidth=3;g.lineJoin='round';fit('SUWON SAMSUNG BLUEWINGS',PW,66,'900');g.fillText('SUWON SAMSUNG BLUEWINGS',PX,56);g.strokeText('SUWON SAMSUNG BLUEWINGS',PX,56);
+    g.font='700 28px '+FONT;
+    var lx=PX;
+    [['외국인:','#ff5a64'],['U22:','#ffd54a']].forEach(function(it){
+      g.fillStyle='#fff';g.textAlign='left';g.fillText(it[0],lx,114);
+      lx+=g.measureText(it[0]).width+14;
+      g.fillStyle=it[1];g.beginPath();g.arc(lx+8,114,8,0,Math.PI*2);g.fill();
+      lx+=16+44;
+    });
+  }
+
+  /* 피치: 초록 줄무늬 + 흰 선 */
+  for(var bi=0;bi<12;bi++){g.fillStyle=bi%2?'#2a8447':'#2f8f4e';g.fillRect(PX,PY+PH/12*bi,PW,PH/12+1);}
+  g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=4;g.lineJoin='round';
+  g.strokeRect(PX+2,PY+2,PW-4,PH-4);
+  g.beginPath();g.moveTo(PX,PY+PH/2);g.lineTo(PX+PW,PY+PH/2);g.stroke();
+  g.beginPath();g.arc(PX+PW/2,PY+PH/2,90,0,Math.PI*2);g.stroke();
+  g.strokeRect(PX+PW*0.25,PY+2,PW*0.5,PH*0.14);
+  g.strokeRect(PX+PW*0.25,PY+PH*0.86,PW*0.5,PH*0.14-2);
+
+  g.textBaseline='middle';
+  if(DB)defs.forEach(function(d,i){
+    var pt=P(d.x,d.y),cx=pt[0],cy=pt[1],ps=L.dbl[i].map(byId).filter(Boolean),p=ps[0];
+    var DW=140;
+    if(p){
+      var PAD=10,L0=36,LN=28,DH=PAD*2+L0+(ps.length-1)*LN,top=cy-DH/2;
+      rr(cx-DW/2,top,DW,DH,14);g.fillStyle=BLUE;g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke();
+      ps.forEach(function(q,k){
+        var ty=k?top+PAD+L0+(k-1)*LN+LN/2:top+PAD+L0/2,mw=DW-22;
+        g.textAlign='center';g.fillStyle=k?'rgba(255,255,255,.78)':'#fff';fit(q.name,mw,k?22:30,k?'600':'800');
+        var w=Math.min(g.measureText(q.name).width,mw),dots=[];
+        if(q.foreign)dots.push('#ff5a64');
+        if(isU22(q,yr))dots.push('#ffd54a');
+        var dw=dots.length*14,off=dw/2;
+        g.fillText(q.name,cx-off,ty,mw);
+        dots.forEach(function(col,di){g.fillStyle=col;g.beginPath();g.arc(cx-off+w/2+12+di*14,ty,5.5,0,Math.PI*2);g.fill();});
+      });
+    }else{
+      rr(cx-DW/2,cy-34,DW,68,14);g.fillStyle='rgba(255,255,255,.16)';g.fill();g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=3;g.setLineDash([10,8]);g.stroke();g.setLineDash([]);
+      g.textAlign='center';g.fillStyle='rgba(255,255,255,.8)';g.font='700 40px '+FONT;g.fillText('+',cx,cy+2);
+    }
+  });
+  else defs.forEach(function(d,i){
+    var pt=P(d.x,d.y),cx=pt[0],cy=pt[1],id=L.starters[i],p=id!=null?byId(id):null;
+    rr(cx-TS/2,cy-TS/2,TS,TS,14);
+    if(p){
+      g.fillStyle=BLUE;g.fill();g.strokeStyle='#fff';g.lineWidth=4;g.stroke();
+      g.textAlign='center';g.textBaseline='middle';
+      g.fillStyle='#cfe0ff';g.font='700 21px '+FONT;g.fillText(d.l+(isU22(p,yr)?' · U22':''),cx,cy-TS/2+24);
+      g.fillStyle='#fff';fit(p.name,TS-14,32,'800');g.fillText(p.name,cx,cy+1);
+      if(p.foreign)pill(cx,cy+TS/2-26,'Foreign',17,'#d3202f','#fff');else pill(cx,cy+TS/2-26,'Korean',17,'#fff',BLUE);
+    }else{
+      g.fillStyle='rgba(255,255,255,.16)';g.fill();g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=3;g.setLineDash([10,8]);g.stroke();g.setLineDash([]);
+      g.textAlign='center';g.textBaseline='middle';g.fillStyle='rgba(255,255,255,.8)';g.font='700 24px '+FONT;g.fillText(d.l,cx,cy);
+    }
+  });
+
+  if(!DB){
+    var statH=56,gap=6;
+    /* 감독 (파란 배경) */
+    g.fillStyle=BLUE;g.fillRect(RX,PY,RW,110);
+    g.textAlign='left';g.textBaseline='middle';g.fillStyle='#cfe0ff';
+    g.font='700 24px '+FONT;g.fillText('HEAD COACH',RX+24,PY+30);
+    g.fillStyle='#fff';g.font='800 44px '+FONT;g.fillText(COACH,RX+24,PY+76);
+    /* 후보 엔트리: 비어 있어도 칸 유지 */
+    var ry0=PY+110+14,rend=PY+PH-statH-14,rh=Math.min(64,(rend-ry0-gap*(cap-1))/cap);
+    L.bench.slice(0,cap).forEach(function(id,i){
+      var y=ry0+i*(rh+gap),p=id!=null?byId(id):null;
+      g.fillStyle=dk?'#22304f':'#e3e9f7';g.fillRect(RX,y,RW,rh);
+      g.textAlign='left';g.textBaseline='middle';
+      g.fillStyle=dk?'#9aa5c4':'#6b7694';g.font='700 22px '+FONT;g.fillText(String(i+1),RX+22,y+rh/2+1);
+      if(p){
+        var uu=isU22(p,yr);
+        g.fillStyle=dk?'#e6ebf7':'#16213a';fit(p.name,uu?150:200,26,'700');g.textAlign='left';g.fillText(p.name,RX+64,y+rh/2+1);
+        if(uu){var nw=g.measureText(p.name).width;g.fillStyle=dk?'#9aa5c4':'#6b7694';g.font='700 17px '+FONT;g.fillText('U22',RX+64+nw+8,y+rh/2+2);}
+        pill(RX+RW-170,y+rh/2,p.pos,17,PC[p.pos],'#fff');
+        if(p.foreign)pill(RX+RW-70,y+rh/2,'Foreign',16,'#d3202f','#fff');else pill(RX+RW-70,y+rh/2,'Korean',16,dk?'#e6ebf7':'#fff',BLUE);
+      }else{
+        g.fillStyle=dk?'#6b7694':'#9aa4bf';g.font='600 22px '+FONT;g.fillText('—',RX+64,y+rh/2+1);
+      }
+    });
+    /* 선발·외국인·U22 현황 (오른쪽 아래) */
+    var sy=PY+PH-statH;
+    g.fillStyle=dk?'#22304f':'#e3e9f7';g.fillRect(RX,sy,RW,statH);
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=dk?'#e6ebf7':BLUE;g.font='700 24px '+FONT;
+    g.fillText('선발: '+s+'/11  |  외국인: '+f+'/5  |  U22: '+Math.min(u,2)+'/2',RX+RW/2,sy+statH/2+1);
+  }
+  return c;
+}
+function lineupText(){
+  var L=state.lineup,counts=FDEF[fmCur(L)];
+  if(L.mode==='double'){
+    var nm=function(a){var n=a.map(function(id){var p=byId(id);return p?p.name.replace(/ /g,'\u00a0'):'';}).filter(Boolean);return n.length?n.join('/'):'-';};
+    var ls=[],ix=1;
+    counts.forEach(function(n){ls.unshift(L.dbl.slice(ix,ix+n).map(nm).join(' '));ix+=n;});
+    ls.push(nm(L.dbl[0]));
+    return ls.join('\n');
+  }
+  function nb(id){var p=id!=null?byId(id):null;return p?p.name.replace(/ /g,'\u00a0'):'-';}
+  var lines=[],idx=1;
+  counts.forEach(function(n){lines.unshift(L.starters.slice(idx,idx+n).map(nb).join(' '));idx+=n;});
+  lines.push(nb(L.starters[0]));
+  var out=lines.join('\n');
+  var names=L.bench.filter(function(x){return x!=null;}).map(nb);
+  if(names.length){
+    out+='\n\n'+names.slice(0,5).join(' ');
+    if(names.length>5)out+='\n'+names.slice(5).join(' ');
+  }
+  return out;
+}
+function copyText(t,done){
+  function fb(){
+    var ta=document.createElement('textarea'),ok=false;
+    ta.value=t;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';
+    document.body.appendChild(ta);ta.select();
+    try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);done(ok);
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},fb);}
+  else fb();
+}
+var cpTimer=null;
+$('copyTxt').addEventListener('click',function(){
+  var msg=$('imgMsg'),L=state.lineup;
+  function show(t){msg.textContent=t;clearTimeout(cpTimer);cpTimer=setTimeout(function(){msg.textContent='';},2500);}
+  if(!(L.mode==='double'?dblAllIds().length:L.starters.concat(L.bench).some(function(x){return x!=null;}))){show('복사할 선수가 없어요.');return;}
+  copyText(lineupText(),function(ok){show(ok?'라인업을 복사했어요.':'복사하지 못했어요. 브라우저 권한을 확인해 주세요.');});
+});
+var lastCanvas=null,imgName='';
+function showImage(c,title,file){
+  lastCanvas=c;imgName=file;
+  $('imgTitle').textContent=title;$('imgOut').alt=title;
+  $('imgOut').src=c.toDataURL('image/png');
+  $('imgov').classList.add('on');
+}
+function drawInoutImage(d){
+  var vp=d.phase,yr=phYear(vp),W=1200,PAD=40,CW=545,GAP=30,HEAD=210,CH=72,RH=84;
+  var rows=Math.max(d.ins.length,d.outs.length,1),H=HEAD+PAD+CH+rows*RH+PAD;
+  var c=document.createElement('canvas');c.width=W;c.height=H;
+  var g=c.getContext('2d');
+  var dk=document.documentElement.getAttribute('data-theme')==='dark';
+  var FONT='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  var TX=dk?'#e6ebf7':'#16213a',MU=dk?'#9aa5c4':'#6b7694';
+  function rr(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
+  function pill(x,cy,text,bg){
+    g.font='800 17px '+FONT;var w=g.measureText(text).width+18;
+    rr(x,cy-14,w,28,14);g.fillStyle=bg;g.fill();
+    g.fillStyle='#fff';g.textAlign='center';g.fillText(text,x+w/2,cy+1);g.textAlign='left';
+    return x+w+8;
+  }
+  g.textBaseline='middle';g.textAlign='left';
+  g.fillStyle=dk?'#0f1524':'#f2f5fb';g.fillRect(0,0,W,H);
+  g.fillStyle=dk?'#0b1a3a':'#0a3d91';g.fillRect(0,0,W,HEAD);
+  g.fillStyle='#cfe0ff';g.font='700 34px '+FONT;g.fillText(mkLabel(vp.i),PAD,48);
+  g.fillStyle='#fff';g.font='800 88px '+FONT;g.fillText('IN & OUT',PAD,118);
+  g.fillStyle='#cfe0ff';g.font='600 36px '+FONT;g.fillText('수원삼성 블루윙즈',PAD,176);
+
+  [['IN',d.ins,'#2b8a4b'],['OUT',d.outs,'#d3202f']].forEach(function(col,k){
+    var x=PAD+k*(CW+GAP),y=HEAD+PAD,list=col[1];
+    g.fillStyle=col[2];g.fillRect(x,y,CW,CH);
+    g.fillStyle='#fff';g.font='800 38px '+FONT;g.fillText(col[0],x+22,y+CH/2+2);
+    g.textAlign='right';g.font='700 26px '+FONT;g.fillText(list.length+'명',x+CW-22,y+CH/2+2);g.textAlign='left';
+    y+=CH;
+    g.fillStyle=dk?'#182036':'#fff';g.fillRect(x,y,CW,rows*RH);
+    if(!list.length){g.fillStyle=MU;g.font='600 24px '+FONT;g.fillText('—',x+22,y+RH/2);}
+    list.forEach(function(p,i){
+      var cy=y+i*RH+RH/2;
+      if(i){g.fillStyle=dk?'#2b3552':'#dde3ef';g.fillRect(x+16,y+i*RH,CW-32,2);}
+      rr(x+16,cy-16,56,32,7);g.fillStyle=PCOL[p.pos];g.fill();
+      g.fillStyle='#fff';g.font='800 18px '+FONT;g.textAlign='center';g.fillText(p.pos,x+44,cy+1);g.textAlign='left';
+      var tags=[];
+      if(k===0&&p.back===vp.i)tags.push(['임대 복귀','#2b8a4b']);
+      if(k&&p.sold&&p.saleAdded&&!p.quiet)tags.push(['타팀 완전이적','#2b8a4b']);
+      if(k===0&&p.permAt===vp.i)tags.push(['완전영입','#2b8a4b']);
+      if(p.loan)tags.push(k?['원소속팀 복귀','#2b8a4b']:['임대','#7a4bc2']);
+      else if(k&&p.loanOut)tags.push(['임대 보냄','#7a4bc2']);
+      if(isU22(p,yr))tags.push(['U22','#6b7694']);
+      if(p.foreign)tags.push(['Foreign','#d3202f']);
+      g.font='800 17px '+FONT;
+      var tw=tags.reduce(function(a,t){return a+g.measureText(t[0]).width+26;},0);
+      var max=CW-88-16-tw-8,fs=30;
+      do{g.font='700 '+fs+'px '+FONT;if(g.measureText(p.name).width<=max||fs<=16)break;fs-=2;}while(true);
+      g.fillStyle=TX;g.fillText(p.name,x+88,cy+1,max);
+      var tx=x+88+Math.min(g.measureText(p.name).width,max)+12;
+      tags.forEach(function(t){tx=pill(tx,cy,t[0],t[1]);});
+    });
+  });
+  return c;
+}
+$('ioImg').addEventListener('click',function(){
+  if(!ioData||ioData.phase.t!=='W')return;
+  try{
+    var i=ioData.phase.i;
+    showImage(drawInoutImage(ioData),'IN & OUT 이미지','bluewings-inout-'+(27+Math.floor(i/2))+(i%2?'summer':'winter')+'.png');
+    $('ioImgMsg').textContent='';
+  }catch(e){$('ioImgMsg').textContent='이미지를 만들지 못했어요.';}
+});
+$('saveImg').addEventListener('click',function(){
+  var msg=$('imgMsg');
+  try{
+    showImage(drawLineupImage(),state.lineup.mode==='double'?'더블스쿼드 이미지':'라인업 이미지','bluewings-'+(state.lineup.mode==='double'?'doublesquad-':'lineup-')+fname(fmCur(state.lineup))+'.png');
+    msg.textContent='';
+  }catch(e){msg.textContent='이미지를 만들지 못했어요.';}
+});
+$('imgDl').addEventListener('click',function(){
+  if(!lastCanvas)return;
+  lastCanvas.toBlob(function(blob){
+    if(!blob)return;
+    var u=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=u;a.download=imgName;
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(u);},1500);
+  },'image/png');
+});
+$('imgClose').addEventListener('click',function(){$('imgov').classList.remove('on');});
+$('imgov').addEventListener('click',function(e){if(e.target===$('imgov'))$('imgov').classList.remove('on');});
+
+renderRoster();
+renderLineup();
+})();
+</script>
+</body></html>
